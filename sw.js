@@ -1,0 +1,11 @@
+const CACHE="locksmith-4c884204a5";
+const FILES=["./","index.html","manifest.webmanifest","icon-180.png","icon-512.png"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("locksmith-")&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{
+  if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;
+  const cached=caches.open(CACHE).then(c=>c.match(e.request,{ignoreSearch:true}).then(hit=>({c,hit})));
+  const fresh=cached.then(({c})=>fetch(e.request,{cache:"no-cache"}).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}));
+  e.respondWith(cached.then(({hit})=>hit||fresh));
+  e.waitUntil(fresh.catch(()=>{}));
+});

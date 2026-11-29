@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="המנעולן">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>המנעולן</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1b1d21;--mute:#6a6d74;--line:#ddd8cf;--acc:#f2b705;--acc-ink:#1b1d21;--ok:#1e7a46}
+@media (prefers-color-scheme:dark){:root{--bg:#141518;--card:#1f2125;--ink:#eceae5;--mute:#9a9da4;--line:#34373d;--ok:#5fcf8e}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{padding:10px 14px 0;border-bottom:1px solid var(--line);background:var(--card)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:18px;margin:0}
+nav{display:flex;gap:4px;margin-top:6px}
+nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:9px;font:inherit;font-weight:600;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ghost{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:4px 10px;font-size:13px}
+.primary{background:var(--acc);color:var(--acc-ink);border:0;border-radius:12px;padding:10px 16px;font-weight:700}
+main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:720px;margin:0 auto}
+.scroll{flex:1;overflow-y:auto;padding:14px;min-height:0}
+.msg{margin:0 0 12px;padding:10px 13px;border-radius:14px;max-width:92%;overflow-wrap:anywhere}
+.user{background:var(--acc);color:var(--acc-ink);margin-inline-end:auto;margin-inline-start:0;white-space:pre-wrap;width:fit-content}
+.bot{background:var(--card);border:1px solid var(--line);margin-inline-start:auto}
+.bot p{margin:0 0 6px}.bot p:last-child{margin:0}
+.bot .h{font-weight:700}
+.bot .li{padding-inline-start:14px;text-indent:-12px}
+code{font-family:ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:isolate;background:rgba(127,127,127,.18);border-radius:4px;padding:0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:8px 12px;font-size:14px;text-align:start}
+form.ask{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}
+input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+textarea{resize:none;height:48px}
+.note{color:var(--mute);font-size:13px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.blade{font:700 20px ui-monospace,Menlo,monospace;direction:ltr}
+.mine{color:var(--ok);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.grid .full{grid-column:1/-1}
+a{color:inherit}
+
+header{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.wrap{max-width:720px;margin:0 auto;width:100%}
+#find{margin-top:10px}
+.scroll{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.row>div:first-child{min-width:0;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.actions button,.filebtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>🔑 המנעולן</h1><a class="note" href="https://claude.ai/artifact/LHB3TAqV3rKRd1acPQCgri" target="_blank" rel="noopener">לצ׳אט (צריך קליטה) ↗</a></div>
+  <input id="find" type="search" placeholder="חיפוש: קורולה 2006 / HU101" aria-label="חיפוש במאגר" autocomplete="off" autocorrect="off" enterkeyhint="search">
+</div></header>
+<main><div class="scroll">
+  <p class="note" id="status">שומר לעבודה בלי קליטה...</p>
+  <div id="home">
+    <div class="chips" id="chips"></div>
+    <details style="margin-top:14px"><summary>➕ הוספת רשומה שבדקתי בעצמי</summary>
+      <form id="add">
+        <div class="grid">
+          <input name="make" placeholder="יצרן (Toyota)" required>
+          <input name="model" placeholder="דגם (Corolla)" required>
+          <input name="from" placeholder="משנה" inputmode="numeric" pattern="(19|20)[0-9]{2}" required>
+          <input name="to" placeholder="עד שנה (לא חובה)" inputmode="numeric" pattern="(19|20)[0-9]{2}">
+          <input name="blade" class="full" placeholder="להב Silca (TOY43)" required>
+          <input name="note" class="full" placeholder="הערות: שבב, תדר, מאיפה אימתת">
+        </div>
+        <button class="primary" type="submit">שמור</button>
+        <p class="note" id="addMsg"></p>
+      </form>
+    </details>
+    <details><summary>💾 גיבוי הרשומות שלי</summary>
+      <p class="note">הרשומות שלך נשמרות רק בטלפון. כדאי לגבות מדי פעם, למשל לאפליקציית הקבצים.</p>
+      <div class="actions">
+        <button type="button" id="backup">שמור גיבוי</button>
+        <label class="filebtn">שחזר מקובץ<input type="file" id="restore" accept=".json,application/json" hidden></label>
+      </div>
+      <p class="note" id="backupMsg"></p>
+    </details>
+    <p class="note">אותו דגם יכול להגיע עם להב אחר לפי שוק, מפעל או רמת גימור. תמיד להשוות למפתח או לצילינדר לפני חיתוך.</p>
+  </div>
+  <div id="list"></div>
+</div></main>
+<script>
+(function(){
+const SRC={Y:"קטלוג מפתחות פליפ Silca 3/2014",Z:"קטלוג שלטים Silca 10/2026",
+ A:"קטלוג שלטים Silca 03/2026",B:"קטלוג שלטים Silca 2024",C:"קטלוג שלטים Silca 2020",
+ D:"עלון Silca 2022",E:"קטלוג Minda Silca 2023",F:"דף מוצר של משווק Silca",
+ G:"דף מוצר Silca HU-VR22",H:"משווק Silca (HU66R09)",I:"קטלוג שבבים Silca 2022",
+ J:"קטלוג שלטים Silca 10/2024",K:"דף להב Silca אצל Keyprint",L:"משווק Silca (TOY40)",M:"משווק Silca (TOY43)",
+ N:"ספק להבים ABKEYS",O:"משווק Silca (MIT11)",P:"ספק להבים NW Keys",Q:"ספק כלים Multipick",R:"ספק להבים Keystation",
+ S:"ספק להבים חליפיים",T:"עלון Silca 01/2019",U:"ספק להבים Keystation",V:"ספק להבים ABKEYS",W:"ספק להבים MR-KEY",X:"ספקי להבים (GS Key, DKGCC)"};
+// make|model|chassis|from|to(0=open)|blade|source|note
+const RAW=`Alfa Romeo|Giulia|952|2016|2020|GT21|Z|שלט Silca GT21P27 · ID 49-1E
+Alfa Romeo|Stelvio|949|2017|2020|GT21|Z|שלט Silca GT21P27 · ID 49-1E
+Alfa Romeo|Mito|955|2008|2019|SIP22|Z|שלט Silca SIP22AR34, SIP22R01, SIP22R34 · ID 46
+Alfa Romeo|Giulietta|940|2010|2021|SIP22|Z|שלט Silca SIP22AR34, SIP22R07, SIP22R34 · ID 46
+Audi|A3|8V (GEN 3)|2012|2020|HU66|Z|שלט Silca HU-AR22 · ID 88
+Audi|Q2|GA (GEN 1)|2017|2019|HU162|Z|שלט Silca HU-AR22, HU-VR22 · ID 88
+Audi|A1|8X|2011|2018|HU66|Z|שלט Silca HU66AR09 · ID 48-A2
+Audi|Q3|8U|2011|2018|HU66|Z|שלט Silca HU66AR09 · ID 48-A2
+Audi|A4|B8/8K|2008|2016|HU66|Z|שלט Silca HU66S04 · ID 50
+Audi|A5|8F/8T|2007|2017|HU66|Z|שלט Silca HU66S04 · ID 50
+Audi|S4||2008|2016|HU66|Z|שלט Silca HU66S04 · ID 50
+Audi|S5|8F/8T|2010|2014|HU66|Z|שלט Silca HU66S04 · ID 50
+Audi|Q5|8R|2008|2017|HU66|Z|שלט Silca HU66S04 · ID 50
+BMW|1-Series|E81; E82; E87; E88|2004|2013|HU92R|Z|שלט Silca HU131RS05 · ID 46
+BMW|3-Series|E90; E91; E92; E93|2005|2013|HU92R|Z|שלט Silca HU131RS05 · ID 46
+BMW|5-Series|E60; E61|2003|2010|HU92R|Z|שלט Silca HU131RS05 · ID 46
+BMW|6-Series|E63; E64|2004|2010|HU92R|Z|שלט Silca HU131RS05 · ID 46
+BMW|X1|E84|2009|2014|HU92R|Z|שלט Silca HU131RS05 · ID 46
+BMW|X5|E70|2007|2013|HU92R|Z|שלט Silca HU131RS05 · ID 46
+BMW|X6|E71|2008|2013|HU92R|Z|שלט Silca HU131RS05 · ID 46
+BMW|Z4|E89|2009|2012|HU92R|Z|שלט Silca HU131RS05 · ID 46
+Fiat|Freemont|3E4PK|2011|2016|CY24|Z|שלט Silca CY24AP28 · ID 46
+Jeep|Grand Cherokee|RJ|2014|2017|CY24|Z|שלט Silca CY24AP28 · ID 46
+Fiat|500X|334 (FB/FD)|2014|0|SIP22|Z|שלט Silca SIP22P36 · ID 49-1E
+Jeep|Renegade|520 (BU/BV)|2014|0|SIP22|Z|שלט Silca SIP22P36 · ID 49-1E
+Fiat|500X|ZFA334|2014|2022|SIP22|Z|שלט Silca SIP22FR29
+Fiat|Egea|ZFA356|2015|2018|SIP22|Z|שלט Silca SIP22FR29
+Fiat|Tipo|ZFA356|2015|2025|SIP22|Z|שלט Silca SIP22FR29
+Abarth|595/695|312|2008|2024|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Abarth|Grande Punto|199|2007|2010|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Abarth|Punto|199|2012|2014|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Abarth|Punto Evo|199|2010|2012|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Chrysler|Ypsilon|312|2011|2024|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Citroen|Nemo|X225|2007|2017|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Fiat|500|312|2007|2024|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Fiat|Doblò|263|2010|2022|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Fiat|Fiorino|225|2007|2024|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Fiat|Grande Punto|199|2005|2012|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Fiat|Panda|312|2011|2023|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Fiat|Punto|199|2012|2018|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Fiat|Qubo|225|2008|2019|SIP22|Z|שלט Silca SIP22R01, SIP22R07, SIP22R34 · ID 46
+Ford|Ka|B420|2008|2016|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Lancia|Ypsilon|312|2011|2024|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Opel|Combo|61VO|2011|2017|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Peugeot|Bipper|A9 VF3A|2008|2017|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Ram|Promaster City||2015|2022|SIP22|Z|שלט Silca SIP22R01, SIP22R34 · ID 46
+Citroen|Jumper|250/290|2010|2017|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Citroen|Jumper|X2/50|2015|2022|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Citroen|Relay|250/290|2010|2015|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Citroen|Relay|X2/50|2015|2022|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Dodge|Ram Promaster||2015|2022|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Fiat|500L|351/2|2012|2022|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Fiat|Bravo|198|2008|2014|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Fiat|Ducato|250/290|2010|2015|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Fiat|Ducato|X2/50|2015|2022|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Iveco|Daily||2011|2014|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Iveco|Daily||2014|2021|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Lancia|Delta|844|2009|2014|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Lancia|Musa|350|2009|2012|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Lancia|Ypsilon|843|2010|2011|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Peugeot|Boxer|250/290|2010|2015|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Peugeot|Boxer|X2/50|2015|2022|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Ram|Promaster|FULL SIZE|2014|2022|SIP22|Z|שלט Silca SIP22R07, SIP22R34 · ID 46
+Alfa Romeo|147|ZAR937|2001|2009|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Alfa Romeo|GT|ZAR937|2004|2010|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Citroen|Jumper|250|2006|2009|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Citroen|Relay|VF7YC|2006|2009|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Fiat|Bravo|ZFA198|2007|2008|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Fiat|Ducato|250|2006|2009|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Fiat|Idea|350|2002|2007|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Fiat|Linea|323|2007|2015|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Fiat|Stilo|192|2001|2007|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Lancia|Ypsilon|843|2003|2010|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Lancia|Musa|350|2004|2008|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Peugeot|Boxer|250|2006|2009|SIP22|Z|שלט Silca SIP22R31 · ID 48
+Fiat|Panda|169|2003|2011|SIP22|Z|שלט Silca SIP22R33 · ID 46
+Ford|Transit|V347|2006|2013|FO21|Z|שלט Silca FO21BLR10 · ID 6F/63
+Ford|Fiesta|JD3/JH1|2003|2008|FO21|Z|שלט Silca FO21R10 · ID 60/63
+Ford|Focus|DAW/DBW/DNW|1998|2004|FO21|Z|שלט Silca FO21R10 · ID 60/63
+Ford|Fusion|JU2|2002|2012|FO21|Z|שלט Silca FO21R10 · ID 60/63
+Ford|Mondeo|B4Y/B5Y/BWY|2001|2006|FO21|Z|שלט Silca FO21R10 · ID 60/63
+Ford|Tourneo Connect||2002|2008|FO21|Z|שלט Silca FO21R10 · ID 60/63
+Ford|Tourneo Connect||2009|2013|FO21|Z|שלט Silca FO21R10 · ID 60/63
+Ford|Transit|V184/5|2000|2006|FO21|Z|שלט Silca FO21R10 · ID 60/63
+Ford|Transit Connect||2002|2008|FO21|Z|שלט Silca FO21R10 · ID 60/63
+Ford|Transit Connect||2009|2013|FO21|Z|שלט Silca FO21R10 · ID 60/63
+Ford|Galaxy|CD390|2017|2022|HU101|Z|שלט Silca HU101AP05 · ID 47
+Ford|Mondeo|CD391|2017|2022|HU101|Z|שלט Silca HU101AP05 · ID 47
+Ford|Mustang|S550|2017|0|HU101|Z|שלט Silca HU101AP05 · ID 47
+Ford|S-Max|CD539E|2017|0|HU101|Z|שלט Silca HU101AP05 · ID 47
+Ford|C-Max|CB7|2010|2015|HU101|Z|שלט Silca HU101AR24, HU198P14 · ID 6E-63, 63/6E-63
+Ford|C-Max|CEU|2015|0|HU101|Z|שלט Silca HU101AR24, HU198P15 · ID 6E-63, 47
+Ford|Focus|CB8|2011|2015|HU101|Z|שלט Silca HU101AR24 · ID 6E-63
+Ford|Focus|CEW|2014|2019|HU101|Z|שלט Silca HU101AR24 · ID 6E-63
+Ford|Galaxy|CA1|2010|2015|HU101|Z|שלט Silca HU101AR24, HU198P14 · ID 6E-63, 63/6E-63
+Ford|Mondeo|CA2|2011|2014|HU101|Z|שלט Silca HU101AR24 · ID 6E-63
+Ford|Ranger|TKE|2011|2015|HU101|Z|שלט Silca HU101AR24 · ID 6E-63
+Ford|S-Max|CA1|2010|2015|HU101|Z|שלט Silca HU101AR24, HU198P14 · ID 6E-63, 63/6E-63
+Ford|Tourneo Connect|CHC|2013|0|HU101|Z|שלט Silca HU101AR24 · ID 6E-63
+Ford|Transit Connect|CHC|2013|0|HU101|Z|שלט Silca HU101AR24 · ID 6E-63
+Ford|Torneo Custom|V362/363|2012|2016|HU101|Z|שלט Silca HU101BR38 · ID 6E-63
+Ford|Transit||2013|2016|HU101|Z|שלט Silca HU101BR38 · ID 6E-63
+Ford|Transit Custom|V362/363|2012|2016|HU101|Z|שלט Silca HU101BR38 · ID 6E-63
+Ford|B-Max|JK8|2012|2018|HU101|Z|שלט Silca HU101R10 · ID 63/6F-63
+Ford|C-Max|DM2|2003|2010|HU101|Z|שלט Silca HU101R10 · ID 63/6F-63
+Ford|Ecosport|JK8|2012|2016|HU101|Z|שלט Silca HU101R10 · ID 63/6F-63
+Ford|Fiesta|JA8/JHH|2008|2012|HU101|Z|שלט Silca HU101R10 · ID 63/6F-63
+Ford|Fiesta|JA8/JHH|2011|2017|HU101|Z|שלט Silca HU101R10 · ID 63/6F-63
+Ford|Focus|DA/DB|2004|2010|HU101|Z|שלט Silca HU101R10 · ID 63/6F-63
+Ford|Galaxy|WA6|2006|2011|HU101|Z|שלט Silca HU101R10 · ID 63/6F-63
+Ford|Kuga||2008|2012|HU101|Z|שלט Silca HU101R10 · ID 63/6F-63
+Ford|Mondeo|BA7|2007|2011|HU101|Z|שלט Silca HU101R10 · ID 63/6F-63
+Ford|S-Max|WA6|2006|2010|HU101|Z|שלט Silca HU101R10 · ID 63/6F-63
+Ford|Fiesta|B479|2017|0|HU101|Z|שלט Silca HU101R15 · ID 47
+Ford|Galaxy|CD390|2015|2020|HU101|Z|שלט Silca HU101R15 · ID 47
+Ford|Ka+|CD391|2016|2019|HU101|Z|שלט Silca HU101R15 · ID 47
+Ford|Mondeo|CD391|2014|2020|HU101|Z|שלט Silca HU101R15 · ID 47
+Ford|Puma||2019|0|HU101|Z|שלט Silca HU101R15 · ID 47
+Ford|Ranger|P375 (6FPPX)|2015|0|HU101|Z|שלט Silca HU101R15 · ID 47
+Ford|S-Max|CD539E|2015|0|HU101|Z|שלט Silca HU101R15 · ID 47
+Ford|Transit||2016|0|HU101|Z|שלט Silca HU101R15 · ID 47
+Ford|Transit Connect||2018|0|HU101|Z|שלט Silca HU101R15 · ID 47
+Ford|Torneo Custom|V362|2017|0|HU101|Z|שלט Silca HU101TR15 · ID 47
+Ford|Transit|V363|2017|0|HU101|Z|שלט Silca HU101TR15 · ID 47
+Ford|Transit Custom|V362|2016|0|HU101|Z|שלט Silca HU101TR15 · ID 47
+Ford|B-Max|CB2|2012|0|HU101|Z|שלט Silca HU198P14 · ID 63/6E-63
+Ford|Fiesta|CB1|2008|2012|HU101|Z|שלט Silca HU198P14 · ID 63/6E-63
+Ford|Fiesta|CCN|2011|2017|HU101|Z|שלט Silca HU198P14 · ID 63/6E-63
+Ford|Focus|CB8|2011|2014|HU101|Z|שלט Silca HU198P14 · ID 63/6E-63
+Ford|Kuga|CBS|2011|2016|HU101|Z|שלט Silca HU198P14 · ID 63/6E-63
+Ford|Mondeo|CA2|2007|2011|HU101|Z|שלט Silca HU198P14 · ID 63/6E-63
+Ford|Mondeo|CA2|2010|2014|HU101|Z|שלט Silca HU198P14 · ID 63/6E-63
+Ford|Focus|CEW|2015|2018|HU101|Z|שלט Silca HU198P15 · ID 47
+Ford|Kuga|CBS|2016|0|HU101|Z|שלט Silca HU198P15 · ID 47
+Ford|Fiesta|B479|2017|2023|HU101|Z|שלט Silca HU198P38 · ID 47
+Ford|Focus|C519|2018|2025|HU101|Z|שלט Silca HU198P38 · ID 47
+Ford|Puma|BX726|2019|2025|HU101|Z|שלט Silca HU198P38 · ID 47
+Ford|Kuga|CX482|2020|2024|HU101|Z|שלט Silca HU198P38 · ID 47
+Honda|CR-V|RW|2017|2022|HON66|Z|שלט Silca HON66P12 · ID 49-1C
+Honda|HR-V|RU|2015|2021|HON66|Z|שלט Silca HON66P17 · ID 49-1C
+Honda|Jazz|GK|2015|2019|HON66|Z|שלט Silca HON66P17 · ID 49-1C
+Honda|Accord||2003|2006|HON66|Z|שלט Silca HON66R08 · ID 48
+Honda|Civic|EP EU|2003|2005|HON66|Z|שלט Silca HON66R08 · ID 48
+Honda|FR-V|BE1|2004|2007|HON66|Z|שלט Silca HON66R08 · ID 48
+Honda|Jazz|GD1|2003|2006|HON66|Z|שלט Silca HON66R08 · ID 48
+Honda|Stream|RN1-5|2003|2007|HON66|Z|שלט Silca HON66R08 · ID 48
+Honda|Accord||2006|2008|HON66|Z|שלט Silca HON66R37 · ID 8E
+Honda|FR-V|BE5|2007|2009|HON66|Z|שלט Silca HON66R37 · ID 8E
+Honda|Jazz|GD1/3/5|2006|2008|HON66|Z|שלט Silca HON66R37 · ID 8E
+Honda|Civic|FL|2022|2026|HON96|Z|שלט Silca HON96P44 · ID 49-1E
+Honda|CR-V|RS/ZC|2023|2026|HON96|Z|שלט Silca HON96P44 · ID 49-1E
+Honda|HR-V|RV|2023|2026|HON96|Z|שלט Silca HON96P44 · ID 49-1E
+Honda|ZR-V|RZ|2023|2026|HON96|Z|שלט Silca HON96P44 · ID 49-1E
+Hyundai|Tucson|TL|2018|2020|HYN20|Z|שלט Silca HYN20HAP12 · ID 49-1C
+Hyundai|I20|PB|2008|2011|KIA8|Z|שלט Silca KIA8BR42 · ID 46
+Hyundai|IX35|EL|2010|2013|KIA8|Z|שלט Silca KIA8BR42 · ID 46
+Hyundai|Tucson|LM|2010|2013|KIA8|Z|שלט Silca KIA8BR42 · ID 46
+Hyundai|Tucson|TL|2015|2020|KIA8|Z|שלט Silca KIA8HTR42 · ID 6E-60
+Hyundai|IX35|EL|2013|2015|KIA8|Z|שלט Silca KIA8P28, KIA8R32 · ID 46
+Hyundai|Tucson||2013|2015|KIA8|Z|שלט Silca KIA8P28 · ID 46
+Hyundai|Tucson|EL|2013|2015|KIA8|Z|שלט Silca KIA8R32 · ID 46
+Hyundai|Kona|OS|2017|2020|KIA9|Z|שלט Silca KIA9P12 · ID 49-1C
+Jeep|Cherokee|KL|2014|0|CY24|Z|שלט Silca CY24P21 · ID 49-1E
+Jeep|Compass|MP552|2017|2025|SIP22|Z|שלט Silca SIP22JR29
+Jeep|Renegade|BU/BV|2015|2021|SIP22|Z|שלט Silca SIP22JR29
+Jeep|Compass|552 (MP)|2014|0|SIP22|Z|שלט Silca SIP22P40 · ID 49-1E
+Kia|Sportage|QL|2015|2021|KIA8|Z|שלט Silca KIA8CR42 · ID 6E-60
+Kia|Sportage|SL|2010|2013|KIA8|Z|שלט Silca KIA8R28 · ID 46
+Kia|Sportage|SL|2013|2015|KIA8|Z|שלט Silca KIA8R28 · ID 46
+Kia|Sportage|QL|2019|2022|HYN20|Z|שלט Silca HYN20KSP12 · ID 49-1C
+Land Rover|Range Rover|L405|2012|2018|HU101|Z|שלט Silca HU101P11
+Land Rover|Range Rover Sport|L494|2012|2018|HU101|Z|שלט Silca HU101P11
+Land Rover|Range Rover Evoque|L358|2011|2019|HU101|Z|שלט Silca HU101P11
+Land Rover|Discovery|L319|2012|2018|HU101|Z|שלט Silca HU101P11
+Land Rover|Discovery Sport|L550|2015|2018|HU101|Z|שלט Silca HU101P11
+Land Rover|Freelander|L359|2012|2014|HU101|Z|שלט Silca HU101P11
+Land Rover|Freelander 2|LF|2006|2012|HU101|Z|שלט Silca HU188S25
+Mazda|2|DE|2011|2013|MAZ24|Z|שלט Silca MAZ24RR42 · ID 63/6F-63
+Mazda|3|BL|2009|2013|MAZ24|Z|שלט Silca MAZ24RR42 · ID 63/6F-63
+Mazda|5|CR|2005|2010|MAZ24|Z|שלט Silca MAZ24RR42 · ID 63/6F-63
+Mazda|5|CW|2011|2015|MAZ24|Z|שלט Silca MAZ24RR42 · ID 63/6F-63
+Mazda|6|GH|2008|2013|MAZ24|Z|שלט Silca MAZ24RR42 · ID 63/6F-63
+Mazda|CX-7|ER|2006|2012|MAZ24|Z|שלט Silca MAZ24RR42 · ID 63/6F-63
+Mazda|MX-5|NC|2005|2012|MAZ24|Z|שלט Silca MAZ24RR42 · ID 63/6F-63
+Mazda|6|GJ/GL|2012|2020|MAZ25R|Z|שלט Silca MAZ25RP31, MAZ25RP32 · ID 47
+Mazda|CX-5|KE|2012|2017|MAZ25R|Z|שלט Silca MAZ25RP31 · ID 47
+Mazda|MX-5|ND|2015|2020|MAZ25R|Z|שלט Silca MAZ25RP31 · ID 47
+Mazda|2|DJ|2014|2020|MAZ25R|Z|שלט Silca MAZ25RP32 · ID 47
+Mazda|3|BM/BN|2013|2019|MAZ25R|Z|שלט Silca MAZ25RP32 · ID 47
+Mazda|CX-3|DK|2015|2020|MAZ25R|Z|שלט Silca MAZ25RP32 · ID 47
+Mazda|CX-5|KE|2012|2020|MAZ25R|Z|שלט Silca MAZ25RP32 · ID 47
+Mazda|CX-30|DM|2020|2021|MAZ27R|Z|שלט Silca MAZ-AP90, MAZ-CP90 · ID 90
+Mazda|CX-30|DM|2022|2024|MAZ26R|Z|שלט Silca MAZ-AP90, MAZ-CP90 · ID 90
+Mazda|CX-60|KH|2022|2024|MAZ27R|Z|שלט Silca MAZ-AP90, MAZ-CP90 · ID 90
+Mazda|CX-80|KL|2024|2025|MAZ27R|Z|שלט Silca MAZ-AP90, MAZ-CP90 · ID 90
+Mazda|CX-90|KK|2023|2025|MAZ27R|Z|שלט Silca MAZ-AP90, MAZ-CP90 · ID 90
+Mazda|3|BP|2019|2021|MAZ27R|Z|שלט Silca MAZ-BP90, MAZ-CP90 · ID 90
+Mazda|3|BP|2019|2024|MAZ26R|Z|שלט Silca MAZ-BP90, MAZ-CP90 · ID 90
+Mazda|MX-5|ND|2023|2025|MAZ27R|Z|שלט Silca MAZ-BP90 · ID 90
+Mazda|MX-30|DR|2020|2020|MAZ27R|Z|שלט Silca MAZ-CP90 · ID 90
+Mazda|MX-30|DR|2020|2024|MAZ26R|Z|שלט Silca MAZ-CP90 · ID 90
+Mercedes|A-Class|W169|2004|2012|HU106|Z|שלט Silca HU106S23
+Mercedes|A-Class|W176|2012|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|B-Class|W245|2005|2011|HU106|Z|שלט Silca HU106S23
+Mercedes|B-Class|W246|2011|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|C-Class|W203|2000|2008|HU106|Z|שלט Silca HU106S23
+Mercedes|C-Class|W204|2007|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|CL|W215|1999|2006|HU106|Z|שלט Silca HU106S23
+Mercedes|CL|C216|2006|2013|HU106|Z|שלט Silca HU106S23
+Mercedes|CLA|C117|2013|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|CLK|W208|1997|2002|HU106|Z|שלט Silca HU106S23
+Mercedes|CLK|W209|2003|2010|HU106|Z|שלט Silca HU106S23
+Mercedes|CLS|C219|2004|2010|HU106|Z|שלט Silca HU106S23
+Mercedes|CLS|C218|2010|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|E-Class|W210|1996|2002|HU106|Z|שלט Silca HU106S23
+Mercedes|E-Class|W211|2002|2009|HU106|Z|שלט Silca HU106S23
+Mercedes|E-Class|W212|2010|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|G-Wagon|W463|2000|2007|HU106|Z|שלט Silca HU106S23
+Mercedes|GLA|X156|2013|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|M-Class|W164|2005|2011|HU106|Z|שלט Silca HU106S23
+Mercedes|M-Class|W166|2011|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|R-Class|W251|2005|2013|HU106|Z|שלט Silca HU106S23
+Mercedes|S-Class|W220|1998|2005|HU106|Z|שלט Silca HU106S23
+Mercedes|S-Class|W221|2005|2013|HU106|Z|שלט Silca HU106S23
+Mercedes|SL|R230|2001|2005|HU106|Z|שלט Silca HU106S23
+Mercedes|SL|R230|2005|2011|HU106|Z|שלט Silca HU106S23
+Mercedes|SLK|R171|2004|2011|HU106|Z|שלט Silca HU106S23
+Mercedes|SLK|R172|2011|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|SLS|R197|2010|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|Sprinter|W906|2006|2018|HU106|Z|שלט Silca HU106S23
+Mercedes|Viano|W639|2003|2014|HU106|Z|שלט Silca HU106S23
+Mercedes|Vito|W639|2003|2014|HU106|Z|שלט Silca HU106S23
+MG|ZS|ZS11 (W7)|2017|2024|HU100|Z|שלט Silca HU100MGR11 · ID 49-1C
+Mini|Cabrio|R57|2007|2015|HU200|Z|שלט Silca HU200S22 · ID 46
+Mini|Clubman|R55|2006|2014|HU200|Z|שלט Silca HU200S22 · ID 46
+Mini|Countryman|R60|2010|2016|HU200|Z|שלט Silca HU200S22 · ID 46
+Mini|Coupé|R55|2006|2014|HU200|Z|שלט Silca HU200S22 · ID 46
+Mini|Hatchback|R56|2005|2013|HU200|Z|שלט Silca HU200S22 · ID 46
+Mini|Paceman|R61|2012|2016|HU200|Z|שלט Silca HU200S22 · ID 46
+Mini|Roadster|R59|2011|2015|HU200|Z|שלט Silca HU200S22 · ID 46
+Nissan|Juke|F16|2020|2025|NSN14|Z|שלט Silca NSN14AP44 · ID 49-1E
+Nissan|Qashqai|J12|2020|2025|NSN14|Z|שלט Silca NSN14AP44, NSN14BP44 · ID 49-1E
+Nissan|Ariya|FE0|2023|2025|NSN14|Z|שלט Silca NSN14BP44 · ID 49-1E
+Nissan|X-Trail|T33|2020|2025|NSN14|Z|שלט Silca NSN14BP44 · ID 49-1E
+Nissan|Qashqai|J11|2014|2017|NSN14|Z|שלט Silca NSN14P01, NSN14P04, NSN14R40 · ID 49-1E
+Nissan|X-Trail|T32|2014|2017|NSN14|Z|שלט Silca NSN14P01, NSN14P04, NSN14R40 · ID 49-1E
+Nissan|Pulsar|C13|2014|0|NSN14|Z|שלט Silca NSN14P04 · ID 49-1E
+Nissan|Frontier|D23X|2014|2020|NSN14|Z|שלט Silca NSN14P30 · ID 46
+Nissan|Juke|F15N/F15E|2010|2019|NSN14|Z|שלט Silca NSN14P30 · ID 46
+Nissan|Micra|K13K|2010|2015|NSN14|Z|שלט Silca NSN14P30 · ID 46
+Nissan|Navara|D23M|2015|2020|NSN14|Z|שלט Silca NSN14P30 · ID 46
+Nissan|Note|E12E|2013|2020|NSN14|Z|שלט Silca NSN14P30 · ID 46
+Nissan|NP300|D23T|2014|2020|NSN14|Z|שלט Silca NSN14P30 · ID 46
+Nissan|NV200|M20M|2010|2017|NSN14|Z|שלט Silca NSN14P30 · ID 46
+Nissan|Tiida|C13R/C13Z|2015|2020|NSN14|Z|שלט Silca NSN14P30 · ID 46
+Nissan|Cabstar|F24|2006|2013|NSN14|Z|שלט Silca NSN14R14 · ID 46
+Nissan|Micra|K12|2002|2010|NSN14|Z|שלט Silca NSN14R14 · ID 46
+Nissan|Navara|D40|2005|2015|NSN14|Z|שלט Silca NSN14R14 · ID 46
+Nissan|Note|E11|2006|2013|NSN14|Z|שלט Silca NSN14R14 · ID 46
+Nissan|NV200|M20|2009|2013|NSN14|Z|שלט Silca NSN14R14 · ID 46
+Nissan|Pathfinder|R51|2005|2014|NSN14|Z|שלט Silca NSN14R14 · ID 46
+Nissan|Qashqai|J10|2007|2014|NSN14|Z|שלט Silca NSN14R14 · ID 46
+Nissan|Tiida|C11|2006|2013|NSN14|Z|שלט Silca NSN14R14 · ID 46
+Renault|Maxity||2006|2013|NSN14|Z|שלט Silca NSN14R14 · ID 46
+Nissan|Micra|K14|2017|2022|NSN14|Z|שלט Silca NSN14R40 · ID 49-1E
+Nissan|Pulsar|C13|2014|2019|NSN14|Z|שלט Silca NSN14R40 · ID 49-1E
+Nissan|Juke|F15|2010|2014|NSN14|Z|שלט Silca NSN14R43 · ID 46
+Nissan|King Cab|D22|2008|2011|NSN14|Z|שלט Silca NSN14R43 · ID 46
+Nissan|Micra|K13|2010|2014|NSN14|Z|שלט Silca NSN14R43 · ID 46
+Nissan|Tiida|C11|2007|2011|NSN14|Z|שלט Silca NSN14R43 · ID 46
+Nissan|NP300|D23|2008|2015|NSN14|Z|שלט Silca NSN14R43 · ID 46
+Nissan|Navara|D23|2009|2013|NSN14|Z|שלט Silca NSN14R43 · ID 46
+Opel|Astra|H|2004|2011|HU100|Z|שלט Silca HU100AR02 · ID 46
+Opel|Zafira|B|2005|2014|HU100|Z|שלט Silca HU100AR02 · ID 46
+Opel|Corsa|D (S07)|2006|2012|HU100|Z|שלט Silca HU100AR12 · ID 46
+Opel|Astra|A3600 (BF) [GEN K]|2017|2019|HU100|Z|שלט Silca HU100P30 · ID 46
+Opel|Insignia|A3801 (ZT) [GEN B]|2017|2019|HU100|Z|שלט Silca HU100P30 · ID 46
+Opel|Mokka|GU10 (JD) [GEN A]|2017|2020|HU100|Z|שלט Silca HU100P30 · ID 46
+Chevrolet|Cruze|J300/5/8|2008|2014|HU100|Z|שלט Silca HU100R01, HU100R02 · ID 46
+Chevrolet|Orlando|J309|2011|2015|HU100|Z|שלט Silca HU100R01, HU100R02 · ID 46
+Opel|Astra|J|2009|2015|HU100|Z|שלט Silca HU100R01, HU100R02 · ID 46
+Opel|Insigna|A|2008|2017|HU100|Z|שלט Silca HU100R01, HU100R02 · ID 46
+Chevrolet|Aveo|T300|2011|2020|HU100|Z|שלט Silca HU100R02 · ID 46
+Chevrolet|Spark|M400|2016|2020|HU100|Z|שלט Silca HU100R02 · ID 46
+Chevrolet|Trax||2012|2020|HU100|Z|שלט Silca HU100R02 · ID 46
+Opel|Adam||2012|2019|HU100|Z|שלט Silca HU100R02 · ID 46
+Opel|Cascada|A|2013|2017|HU100|Z|שלט Silca HU100R02 · ID 46
+Opel|Corsa|E|2014|2019|HU100|Z|שלט Silca HU100R02 · ID 46
+Opel|Karl||2015|2019|HU100|Z|שלט Silca HU100R02 · ID 46
+Opel|Mokka|A|2009|2015|HU100|Z|שלט Silca HU100R02 · ID 46
+Opel|Viva||2015|2019|HU100|Z|שלט Silca HU100R02 · ID 46
+Opel|Zafira|C|2009|2015|HU100|Z|שלט Silca HU100R02 · ID 46
+Opel|Astra|K|2016|0|HU100|Z|שלט Silca HU100R23 · ID 46
+Opel|Corsa|D (S07)|2012|2014|HU100|Z|שלט Silca HU100R26 · ID 46
+Opel|Meriva|B (M9)|2010|2014|HU100|Z|שלט Silca HU100R26 · ID 46
+Opel|Corsa|A01 (XC)|2000|2004|HU46B|Z|שלט Silca OP-R39 · ID 40
+Opel|Corsa|A01 (XC)|2004|2006|HU100B|Z|שלט Silca OP-R39 · ID 40
+Opel|Combo|C|2001|2004|HU46B|Z|שלט Silca OP-R39 · ID 40
+Opel|Combo|C|2004|2011|HU100B|Z|שלט Silca OP-R39 · ID 40
+Opel|Meriva|X03 (XC)|2003|2004|HU46B|Z|שלט Silca OP-R39 · ID 40
+Opel|Meriva|X03 (XC)|2004|2010|HU100B|Z|שלט Silca OP-R39 · ID 40
+Opel|Tigra|(XC)|2004|2009|HU100B|Z|שלט Silca OP-R39 · ID 40
+Citroen|C4 Cactus|E3 (VF70)|2014|2018|HU83|Z|שלט Silca HU83R21 · ID 46
+Peugeot|208|A9 (VF3CA8/C)|2012|2019|HU83|Z|שלט Silca HU83R21 · ID 46
+Peugeot|301||2012|2021|HU83|Z|שלט Silca HU83R21 · ID 46
+Peugeot|308|T9 (VF3L)|2013|2021|HU83|Z|שלט Silca HU83R21 · ID 46
+Peugeot|2008|A94 (VF3C)|2013|2018|HU83|Z|שלט Silca HU83R21 · ID 46
+Citroen|BERLINGO|K9 (VR7EC)|2018|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Citroen|C3|B618 (VF7SX)|2016|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Citroen|C3 AIRCROSS|A88 (VF72)|2017|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Citroen|C4 CACTUS|F3 (VF30)|2018|2020|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Citroen|C5 AIRCROSS|C84|2017|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Citroen|DISPATCH|K0 (VF7V)|2016|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Citroen|DS3|D34 (VR1U)|2019|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Citroen|JUMPY|E3 (VF70P)|2016|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Citroen|SPACETOURER|K0 (VF7V)|2016|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Fiat|SCUDO||2021|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Fiat|DOBLO'||2022|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Opel|COMBO|X19|2018|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Opel|CORSA|P2JO (UP)|2019|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Opel|CROSSLAND X|4570A (D9/H9)|2017|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Opel|GRANDLAND X|3630 (ZR)|2018|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Opel|MOKKA|P2QO (VXKUS)|2020|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Opel|VIVARO|K0 (VXEVB)|2019|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Peugeot|208|UB (UH/UP)|2019|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Peugeot|2008||2019|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Peugeot|3008|P84 (VF3M)|2016|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Peugeot|EXPERT|K0 (VF3V)|2016|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Peugeot|PARTNER|K9 (VR3E)|2018|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Peugeot|RIFTER|(VR3EC)|2018|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Peugeot|TRAVELLER|K0 (VF7V)|2016|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Toyota|PROACE|PA2|2016|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Toyota|PROACE CITY||2020|2022|HU83|Z|שלט Silca HU83R30 · ID 49-1E
+Citroen|C1|B4 (VF7P)|2014|2021|TOY49|Z|שלט Silca TOY49R25 · ID 7A-39
+Peugeot|108|B1 (VF3P)|2014|2021|TOY49|Z|שלט Silca TOY49R25 · ID 7A-39
+Toyota|Aygo|KGB40|2014|2021|TOY49|Z|שלט Silca TOY49R25 · ID 7A-39
+Alfa Romeo|Junior|966 (5A)|2024|2026|VA2|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Citroen|C4 Spacetourer|B78 (3A)|2023|2026|HU83|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Fiat|600|364 (NF)|2023|2026|VA2|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Jeep|Avenger|FH11 (NJ)|2023|2026|VA2|Z|שלט Silca VA-A3MP15 · ID 49-1E
+DS|DS3|D34|2021|2024|VA2|Z|שלט Silca VA-A3MP15 · ID 49-1E
+DS|DS4|D41 (FC-FR)|2022|2024|VA2|Z|שלט Silca VA-A3MP15 · ID 49-1E
+DS|DS7|X74|2023|2026|VA2|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Opel|Ypsilon|L21 (UP)|2023|2026|HU100|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Opel|Astra|1G05 (L)|2021|2026|HU83|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Opel|Corsa|P2JO (F)|2021|2026|HU83|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Opel|Grandland|OV64|2024|2026|VA2|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Opel|Mokka|P1QO|2021|2026|HU83|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Peugeot|208|P21|2023|2026|HU83|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Peugeot|308|P5|2021|2026|HU83|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Peugeot|2008|P24 (VR3U)|2023|2026|HU83|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Peugeot|3008|P64 (VR3K)|2024|2026|HU83|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Peugeot|5008|P67 (KA9)|2024|2026|VA2|Z|שלט Silca VA-A3MP15 · ID 49-1E
+Citroen|Berlingo|K9|2024|0|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Citroen|C3|B618 (VF7SX)|2020|2024|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Citroen|C4 Spacetourer|-|2020|2022|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Citroen|C5 Aircross|C84|2022|2025|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+DS|7|X74|2022|2025|VA2|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Fiat|Doblò|K9|2024|0|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Opel|Combo|K9|2024|0|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Peugeot|208|P21|2019|2022|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Peugeot|508|R8 (VR3F)|2020|2023|VA2|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Peugeot|2008|P24 (VR3U)|2019|2022|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Peugeot|3008|P84 (VF3M)|2019|2022|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Peugeot|5008|P87 (VF3M)|2020|2023|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Peugeot|Partner|K9|2024|0|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Peugeot|Rifter|K9|2024|0|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Toyota|Proace City|PC1|2024|0|HU83|Z|שלט Silca VA-A3MP65 · ID 49-1E
+Citroen|C4 Picasso|B78|2013|2016|HU83|Z|שלט Silca VA-P25 · ID 46
+Citroen|DS5|B81|2011|2016|VA2|Z|שלט Silca VA-P25 · ID 46
+Peugeot|308|T9 (VF3L)|2013|2016|HU83|Z|שלט Silca VA-P25 · ID 46
+Peugeot|508|W2 (VF38)|2010|2016|VA2|Z|שלט Silca VA-P25 · ID 46
+Citroen|C4 Spacetourer|3A/3E/3D|2018|2020|HU83|Z|שלט Silca VA-P36 · ID 49-1E
+Citroen|Jumpy|E3 (VF7P)|2016|2021|HU83|Z|שלט Silca VA-P36 · ID 49-1E
+Citroen|Spacetourer|VF7V|2016|2021|HU83|Z|שלט Silca VA-P36 · ID 49-1E
+Opel|Vivaro|VXEVB K0|2019|2021|HU83|Z|שלט Silca VA-P36 · ID 49-1E
+Opel|Zafira Life|K0|2019|2021|HU83|Z|שלט Silca VA-P36 · ID 49-1E
+Peugeot|508|FE/FB|2018|2020|VA2|Z|שלט Silca VA-P36 · ID 49-1E
+Peugeot|3008|P84|2016|2019|HU83|Z|שלט Silca VA-P36 · ID 49-1E
+Peugeot|5008|P87|2016|2019|HU83|Z|שלט Silca VA-P36 · ID 49-1E
+Peugeot|Expert|K0 (VF3V)|2016|2021|HU83|Z|שלט Silca VA-P36 · ID 49-1E
+Peugeot|Traveller|K0 (VF7V)|2016|2021|HU83|Z|שלט Silca VA-P36 · ID 49-1E
+Citroen|Berlingo|B9|2009|2014|VA2|Z|שלט Silca VAR16
+Citroen|C2|MY60 VF7J|2005|2009|VA2|Z|שלט Silca VAR16
+Citroen|C3|A51 VF7F|2005|2009|VA2|Z|שלט Silca VAR16
+Citroen|C3|A51 VF7S|2009|2016|VA2|Z|שלט Silca VAR16
+Citroen|C3 Picasso|A58|2008|2017|VA2|Z|שלט Silca VAR16
+Citroen|C3 Pluriel|VF7F|2005|2009|VA2|Z|שלט Silca VAR16
+Citroen|C4 Picasso||2006|2013|HU83|Z|שלט Silca VAR16
+Citroen|C5|X9 VF7R|2006|2011|HU83|Z|שלט Silca VAR16
+Citroen|C8|U65 VF7B|2005|2009|HU83|Z|שלט Silca VAR16
+Citroen|C8|V3 VF7E|2009|2014|HU83|Z|שלט Silca VAR16
+Citroen|Dispatch|G9 VF7X|2007|2009|HU83|Z|שלט Silca VAR16
+Citroen|Dispatch||2009|2016|HU83|Z|שלט Silca VAR16
+Citroen|DS3|A55 VF7S|2009|2016|VA2|Z|שלט Silca VAR16
+Citroen|Jumpy|VF7X|2009|2016|HU83|Z|שלט Silca VAR16
+Fiat|Scudo|272|2007|2009|HU83|Z|שלט Silca VAR16
+Fiat|Scudo|272|2009|2016|HU83|Z|שלט Silca VAR16
+Fiat|Ulysse|179|2005|2009|HU83|Z|שלט Silca VAR16
+Fiat|Ulysse|179|2009|2011|HU83|Z|שלט Silca VAR16
+Lancia|Phedra|179|2006|2010|HU83|Z|שלט Silca VAR16
+Peugeot|207||2009|2012|HU83|Z|שלט Silca VAR16
+Peugeot|307|T5 VF33|2007|2008|HU83|Z|שלט Silca VAR16
+Peugeot|308|T7 VF34|2007|2008|HU83|Z|שלט Silca VAR16
+Peugeot|308|T8 VF34|2010|2013|HU83|Z|שלט Silca VAR16
+Peugeot|807|V2 VF3E|2005|2009|HU83|Z|שלט Silca VAR16
+Peugeot|807|V2 VF3E|2009|2014|HU83|Z|שלט Silca VAR16
+Peugeot|3008|T84 VF30|2009|2013|HU83|Z|שלט Silca VAR16
+Peugeot|5008|VF30E|2009|2013|HU83|Z|שלט Silca VAR16
+Peugeot|Expert|G9 VF3X|2007|2009|HU83|Z|שלט Silca VAR16
+Peugeot|Expert|VF3X|2009|2016|HU83|Z|שלט Silca VAR16
+Peugeot|Partner|VF35|2008|2013|VA2|Z|שלט Silca VAR16
+Peugeot|RCZ|T75 (VF34J)|2011|2015|HU83|Z|שלט Silca VAR16
+Toyota|Proace|YARVE|2013|2016|HU83|Z|שלט Silca VAR16
+Citroen|C1|MY70/CB0 (VF3PM/N)|2005|2014|VA2|Z|שלט Silca VA2R27 · ID 70
+Peugeot|107|(VF3PM/N)|2005|2014|VA2|Z|שלט Silca VA2R27 · ID 70
+Toyota|Aygo|KGB10|2005|2014|VA2|Z|שלט Silca VA2R27 · ID 70
+Nissan|Interstar|X70|2004|2010|NE73|Z|שלט Silca NE73AR01, RNR01 · ID 46
+Opel|Movano|VN1F|2004|2010|NE73|Z|שלט Silca NE73AR01, RNR01 · ID 46
+Renault|Master|VF1D|2003|2010|NE73|Z|שלט Silca NE73AR01 · ID 46
+Renault|Clio 2|X65|2001|2009|NE73|Z|שלט Silca RN-1BR41 · ID 46
+Renault|Kangoo|X76|2002|2004|VAC102|Z|שלט Silca RN-1BR41 · ID 46
+Renault|Captur|XJB [GEN 2]|2019|2024|FB107|Z|שלט Silca RN-CP06
+Renault|Clio|XJA [GEN 5]|2019|2024|FB107|Z|שלט Silca RN-CP06
+Renault|Megane|XFB [GEN 4 ]|2021|2022|FB107|Z|שלט Silca RN-CP06
+Renault|Scenic|J95 [GEN 4]|2020|2023|VA2|Z|שלט Silca RN-CP06
+Renault|Grand Scenic|XFA [GEN 4]|2020|2023|VA2|Z|שלט Silca RN-CP06
+Renault|Arkana|LJE [GEN 1]|2021|2023|VA2|Z|שלט Silca RN-CP06
+Renault|Zoe 2|X10 [GEN 1 FL]|2020|2024|VA2|Z|שלט Silca RN-CP06
+Renault|Kadjar|HFE [GEN 1]|2019|2022|VA2|Z|שלט Silca RN-CP06
+Renault|Espace|[GEN 5]|2020|2023|VA2|Z|שלט Silca RN-CP06
+Dacia|Duster|HM [GEN 2]|2018|2024|VAC102|Z|שלט Silca RN-CP06
+Fiat|Talento|296|2016|0|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Lada|Vesta|GFL|2015|0|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Lada|XRAY|GAB|2016|0|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Nissan|NV300||2016|0|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Nissan|Pulsar|C13|2014|2016|NSN14|Z|שלט Silca RN-N01R11 · ID 49-1E
+Nissan|Qashqai|J11|2014|2016|NSN14|Z|שלט Silca RN-N01R11 · ID 49-1E
+Nissan|X-Trail|T32|2015|2017|NSN14|Z|שלט Silca RN-N01R11 · ID 49-1E
+Opel|Vivaro|X82|2014|2019|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Dacia|Dokker|K67|2013|0|HU136|Z|שלט Silca RN-N01R11 · ID 49-1E
+Dacia|Duster|H79|2013|2016|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Dacia|Duster|H79|2013|0|VAC102|Z|שלט Silca RN-N01R11 · ID 49-1E
+Dacia|Lodgy|J92|2013|0|HU136|Z|שלט Silca RN-N01R11 · ID 49-1E
+Dacia|Logan|K/L52|2013|2016|HU136|Z|שלט Silca RN-N01R11 · ID 49-1E
+Dacia|Logan|K/L52|2013|2016|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Dacia|Logan|K/L52|2016|0|HU179|Z|שלט Silca RN-N01R11 · ID 49-1E
+Dacia|Sandero|B52|2013|2016|HU136|Z|שלט Silca RN-N01R11 · ID 49-1E
+Dacia|Sandero|B52|2013|2016|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Dacia|Sandero|B52|2016|0|HU179|Z|שלט Silca RN-N01R11 · ID 49-1E
+Renault|Trafic|X82|2014|2019|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Renault|Twingo|BCM|2014|0|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Smart|Forfour|453|2014|2020|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Smart|Fortwo|453|2014|0|VA2|Z|שלט Silca RN-N01R11 · ID 49-1E
+Nissan|Kubistar|X76|2004|2009|VAC102|Z|שלט Silca RNR01, VAC102AR01 · ID 46
+Nissan|Primastar|X83|2003|2016|NE73|Z|שלט Silca RNR01 · ID 46
+Opel|Vivaro|X83|2002|2014|NE73|Z|שלט Silca RNR01 · ID 46
+Renault|Clio 2|X65|2001|2006|NE73|Z|שלט Silca RNR01 · ID 46
+Renault|Clio 3|X85|2005|2010|VA2|Z|שלט Silca RNR01 · ID 46
+Dacia|Duster|H79(HS)|2010|2013|VAC102|Z|שלט Silca RNR01 · ID 46
+Renault|Kangoo|VF1C|2004|2010|VAC102|Z|שלט Silca RNR01 · ID 46
+Renault|Master|X62|2010|2019|VA2|Z|שלט Silca RNR01 · ID 46
+Renault|Modus|X77|2004|2012|VA2|Z|שלט Silca RNR01, VA2R01, VA2AR01 · ID 46
+Dacia|Sandero|B90|2010|2012|HU136|Z|שלט Silca RNR01 · ID 46
+Dacia|Sandero|B90|2007|2010|VAC102|Z|שלט Silca RNR01, VAC102AR01 · ID 46
+Renault|Trafic|X83|2002|2014|NE73|Z|שלט Silca RNR01 · ID 46
+Renault|Twingo|X44|2007|2014|VA2|Z|שלט Silca RNR01, VA2AR01 · ID 46
+Renault|Wind|VF1EN|2010|2013|VA2|Z|שלט Silca RNR01 · ID 46
+Dacia|Spring||2021|2023|VA2|Z|שלט Silca VA2P26
+Renault|Espace|(VFRFC)|2015|2021|VA2|Z|שלט Silca VA2P26
+Renault|Grand Scenic|XFA (JZ/RF)|2018|2021|VA2|Z|שלט Silca VA2P26
+Renault|Kadjar|(HFE)|2015|2021|VA2|Z|שלט Silca VA2P26
+Renault|Koleos|XZD (VF1RZ)|2016|2020|VA2|Z|שלט Silca VA2P26
+Renault|Megane|XFB (VF1RFB)|2016|2020|VA2|Z|שלט Silca VA2P26
+Renault|Scenic|J95 (GEN 4L)|2016|2020|VA2|Z|שלט Silca VA2P26
+Renault|Talisman|XFB (VF1RFB)|2016|2020|VA2|Z|שלט Silca VA2P26
+Mercedes|Citan|W415|2012|2021|VA2|Z|שלט Silca VA2R01 · ID 46
+Nissan|Interstar|X62|2022|0|VA2|Z|שלט Silca VA2R01 · ID 46
+Nissan|NV400|X62|2011|2015|VA2|Z|שלט Silca VA2R01 · ID 46
+Opel|Movano|X62|2010|2021|VA2|Z|שלט Silca VA2R01 · ID 46
+Renault|Clio 3|X85|2005|2014|VA2|Z|שלט Silca VA2R01 · ID 46
+Renault|Kangoo|M59/X61|2008|2021|VA2|Z|שלט Silca VA2R01 · ID 46
+Renault|Master|X62|2010|0|VA2|Z|שלט Silca VA2R01 · ID 46
+Renault|Captur|X87 (VF12R)|2013|2019|VA150|Z|שלט Silca VA150S13
+Renault|Clio|X98 (VF1R)|2012|2020|VA150|Z|שלט Silca VA150S13
+Renault|Symbol||2013|2021|VA150|Z|שלט Silca VA150S13
+Renault|Laguna|X91 (VF1T)|2008|2015|VA150|Z|שלט Silca VA150S15
+Renault|Megane|X87/X95 (VF1Z)|2008|2016|VA150|Z|שלט Silca VA150S15
+Renault|Scenic|X87/X95 (VF1JZ/2R)|2009|2016|VA150|Z|שלט Silca VA150S15
+Renault|Megane|X84 (VF1M)|2002|2010|VA150|Z|שלט Silca VA150S19 · ID 46
+Renault|Scenic|X84 (VF1JM)|2004|2009|VA150|Z|שלט Silca VA150S19 · ID 46
+Renault|Espace|X81 (VF1JK)|2002|2006|VA150|Z|שלט Silca VA150S21 · ID 46
+Renault|Laguna|X56/X75 (VF1G)|2001|2007|VA150|Z|שלט Silca VA150S21 · ID 46
+Renault|Vel Satis|X83 (VF1BJ)|2002|2009|VA150|Z|שלט Silca VA150S21 · ID 46
+Renault|Zoe|X10|2012|2019|VA150|Z|שלט Silca VA150S24
+Mercedes|Citan|W415|2012|2020|VA2|Z|שלט Silca VA2AR01 · ID 46
+Opel|Movano|X62|2010|2019|VA2|Z|שלט Silca VA2AR01 · ID 46
+Nissan|NV400|X62|2011|2023|VA2|Z|שלט Silca VA2AR01 · ID 46
+Renault|Clio|X85|2005|2012|VA2|Z|שלט Silca VA2AR01 · ID 46
+Renault|Kangoo|X61|2008|2021|VA2|Z|שלט Silca VA2AR01 · ID 46
+Renault|Master|X62|2010|2023|VA2|Z|שלט Silca VA2AR01 · ID 46
+Dacia|Dokker|F67 (UU10S)|2017|2021|HU179|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Dokker Stepway|K67 (UU10S)|2017|2021|HU179|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Duster|HM|2016|2024|VAC102|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Duster (rhd)|HM|2016|2024|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Jogger|RJI|2021|2026|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Lodgy|J93|2017|2022|HU179|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Logan|K/L52 (UU1LB)|2016|2020|HU136|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Sandero|B52|2015|2020|HU179|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Sandero|BJI|2021|2026|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Sandero Stepway|B52|2015|2020|HU179|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Sandero Stepway|BJI|2021|2026|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Dacia|Spring|EV|2021|2024|HU179|Z|שלט Silca RN-N02R11 · ID 49-1E
+Fiat|Talento|296|2016|2021|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Mercedes|Citan|W420|2021|2023|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Mercedes|Citan|W420|2024|2026|NSN14|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Nissan|Primastar|X82B|2022|2026|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Renault|Captur|XJB (RJB)|2019|2024|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Renault|Clio|XJA (CF1RJ)|2019|2026|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Renault|Kadjar|HFE (RFE)|2015|2022|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Renault|Kangoo|XFK (RFK)|2021|2026|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Renault|Megane|XFB (RFB)|2016|2021|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Renault|Megane|XFB (PH2)|2021|2026|VA2|Z|שלט Silca RN-N02R11 · ID 49-1E
+Renault|Trafic|X82|2021|2026|VA2|Z|שלט Silca RN-N02R11, RN-N03R11 · ID 49-1E
+Renault|Koleos|VF1HG|2024|2026|NSN14|Z|שלט Silca RN-N03R11 · ID 49-1E
+Renault|Megane|XFB (PH2)|2016|2021|VA2|Z|שלט Silca RN-N03R11 · ID 49-1E
+Dacia|Duster|H79|2010|2013|VAC102|Z|שלט Silca VAC102AR01 · ID 46
+Dacia|Logan|X90|2004|2011|VAC102|Z|שלט Silca VAC102AR01 · ID 46
+Renault|Kangoo|M49/X76|2004|2010|VAC102|Z|שלט Silca VAC102AR01 · ID 46
+Renault|Twingo|X33|2002|2007|VAC102|Z|שלט Silca VAC102AR01 · ID 46
+Saab|9-3|9440|2002|2007|WT47|Z|שלט Silca WT-HUS26
+Saab|9-3|9440|2008|2011|HU100|Z|שלט Silca WT-HUS26
+Smart|Fortwo|W451|2007|2016|VA2|Z|שלט Silca VA2AR13 · ID 46
+Smart|Fortwo|450|2000|2007|YM23|Z|שלט Silca YM23R20
+Smart|Roadster|452|2003|2006|YM23|Z|שלט Silca YM23R20
+Suzuki|Swift|A2L (Z3S)|2017|2021|HU133R|Z|שלט Silca HU133RP17 · ID 49-1C
+Fiat|Sedici|YB|2006|2014|HU133R|Z|שלט Silca HU133RR18 · ID 46
+Opel|Agila|XB|2008|2014|HU133R|Z|שלט Silca HU133RR18 · ID 46
+Opel|Agila (Diesel)|XB|2008|2014|HU133R|Z|שלט Silca HU133RR18 · ID 46
+Suzuki|Grand Vitara|JB|2006|2013|HU133R|Z|שלט Silca HU133RR18 · ID 46
+Suzuki|Splash|EXB|2008|2015|HU133R|Z|שלט Silca HU133RR18 · ID 46
+Suzuki|Swift|MZ/EZ|2005|2010|HU133R|Z|שלט Silca HU133RR18 · ID 46
+Suzuki|SX4|GY|2006|2012|HU133R|Z|שלט Silca HU133RR18 · ID 46
+Toyota|Avensis Verso|ACM2/CLM2|2003|2009|TOY43|Z|שלט Silca TOY43BCR43 · ID 67
+Toyota|FJ Cruiser|GSJ15|2007|2007|TOY43|Z|שלט Silca TOY43BCR43 · ID 67
+Toyota|Hilux|KDN1|2005|2007|TOY43|Z|שלט Silca TOY43BCR43 · ID 67
+Toyota|Picnic|ACM2/CLM2|2003|2008|TOY43|Z|שלט Silca TOY43BCR43 · ID 67
+Toyota|Previa|ACR30/CLR30|2003|2005|TOY43|Z|שלט Silca TOY43BCR43 · ID 67
+Toyota|Rav4|ACA2/CLA2/ ZCA2|2003|2006|TOY43|Z|שלט Silca TOY43BCR43 · ID 67
+Toyota|Tarago|ACR30/CLR30|2003|2006|TOY43|Z|שלט Silca TOY43BCR43 · ID 67
+Toyota|Avensis Verso|ACM2/CLM2|2001|2003|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Camry|ACV36/MCV36|2002|2005|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Celica|ZZT23|2002|2005|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Corolla|AE111/CDE111|2002|2006|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Corolla Verso|CDE120|2001|2004|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Hiace|LH|2001|2006|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Hilux|KDN1|1999|2005|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Land Cruiser|DJ100|1998|2002|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Land Cruiser 90|DJ90|2000|2002|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Picnic|ACM2/CLM2|2001|2003|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Previa|XR30/XR40|2000|2003|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Rav4|A20|2000|2003|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Tarago|XR30/XR40|2000|2003|TOY43|Z|שלט Silca TOY43BFR43 · ID 4C
+Toyota|Yaris|KS/NH/NL/ NSP13x|2011|2020|TOY52|Z|שלט Silca TOY52P18 · ID 7A
+Toyota|Auris|18|2015|2018|TOY52|Z|שלט Silca TOY52P18 · ID 7A
+Toyota|RAV4|A4|2013|2018|TOY52|Z|שלט Silca TOY52P41 · ID 7A
+Toyota|C-HR|X10|2017|2020|TOY53|Z|שלט Silca TOY53AP18 · ID 7A
+Toyota|Corolla|MZEH12 NRE210 ZWE211|2019|2022|TOY53|Z|שלט Silca TOY53CP42 · ID 49-1E
+Toyota|Yaris|KSP21/ MXP11|2020|2025|TOY53|Z|שלט Silca TOY53YP42 · ID 49-1E
+Toyota|Yaris Cross|MXP10|2020|2025|TOY53|Z|שלט Silca TOY53YP42 · ID 49-1E
+Toyota|Aygo X|KGB70|2022|2025|TOY53|Z|שלט Silca TOY53YP42 · ID 49-1E
+Seat|Alhambra|7N|2010|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Seat|Altea|5P|2007|2015|HU66|Z|שלט Silca HU66R09 · ID 48
+Seat|Ibiza|6J|2008|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Seat|Leon|1P|2005|2013|HU66|Z|שלט Silca HU66R09 · ID 48
+Seat|Mii|KF|2012|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Seat|Toledo|5P|2009|2010|HU66|Z|שלט Silca HU66R09 · ID 48
+Skoda|Citigo|AA|2012|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Skoda|Fabia|5J|2011|2014|HU66|Z|שלט Silca HU66R09 · ID 48
+Skoda|Octavia|1Z|2009|2013|HU66|Z|שלט Silca HU66R09 · ID 48
+Skoda|Rapid|NH|2012|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Skoda|Roomster|5J|2011|2015|HU66|Z|שלט Silca HU66R09 · ID 48
+Skoda|Roomster Scout|5J|2011|2015|HU66|Z|שלט Silca HU66R09 · ID 48
+Skoda|Superb|3T|2008|2013|HU66|Z|שלט Silca HU66R09 · ID 48
+Skoda|Yeti|5L|2009|2013|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Amarok|2H|2010|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Beetle|5C|2011|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Caddy|2K|2011|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Eos|1F|2010|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Golf|5K|2009|2013|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Golf Plus|1K|2009|2014|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Jetta|16|2010|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Polo|6R|2009|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Scirocco|13|2008|2010|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Scirocco|13|2011|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Sharan|7N|2010|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Tiguan|5N|2008|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Touran|1T|2011|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Transporter|7H|2009|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Volkswagen|Up!|AA|2011|2016|HU66|Z|שלט Silca HU66R09 · ID 48
+Audi|A3|8V (GEN 3)|2012|2019|HU66|Z|שלט Silca HU-VR22
+Seat|Ateca|KH|2016|2018|HU162|Z|שלט Silca HU-VR22
+Seat|Cupra||2016|2017|HU162|Z|שלט Silca HU-VR22
+Seat|Ibiza|6J - MQB|2015|2017|HU66|Z|שלט Silca HU-VR22
+Seat|Leon|5F|2012|2015|HU66|Z|שלט Silca HU-VR22
+Seat|Leon|5F|2016|2019|HU162|Z|שלט Silca HU-VR22
+Seat|Toledo|KG|2013|2019|HU66|Z|שלט Silca HU-VR22
+Skoda|Fabia|NJ|2014|2020|HU162|Z|שלט Silca HU-VR22
+Skoda|Octavia|5E|2012|2019|HU66|Z|שלט Silca HU-VR22
+Skoda|Rapid|NH|2015|2019|HU66|Z|שלט Silca HU-VR22
+Skoda|Superb|3V|2015|2023|HU162|Z|שלט Silca HU-VR22
+Volkswagen|Crafter|SY/SX|2018|2024|HU162|Z|שלט Silca HU-VR22
+Volkswagen|Golf|5G|2013|2018|HU66|Z|שלט Silca HU-VR22
+Volkswagen|Polo|6R - MQB|2014|2017|HU162|Z|שלט Silca HU-VR22
+Volkswagen|Tiguan|5N|2015|2018|HU162|Z|שלט Silca HU-VR22
+Volkswagen|Touran|5T|2016|2024|HU162|Z|שלט Silca HU-VR22
+Volkswagen|T-Roc|A11|2018|2018|HU162|Z|שלט Silca HU-VR22
+Volvo|S60|Y20|2010|2018|HU101|Z|שלט Silca HU152S16
+Volvo|S80|AS|2006|2016|HU101|Z|שלט Silca HU152S16
+Volvo|V40||2012|0|HU101|Z|שלט Silca HU152S16
+Volvo|V60||2010|2018|HU101|Z|שלט Silca HU152S16
+Volvo|V70|TYP B|2007|2016|HU101|Z|שלט Silca HU152S16
+Volvo|XC60|Y20|2009|2017|HU101|Z|שלט Silca HU152S16
+Volvo|XC70|P24|2008|2016|HU101|Z|שלט Silca HU152S16
+Dacia|Logan|X90|2004|2012|VAC102|Z|
+Renault|Master|X70|2003|2010|NE73|Z|
+Abarth|500||2008|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Acura|CL||1998|2003|HON58R|Y|ID 13
+Acura|CSX||2006|2011|HON66|Y|ID 46
+Acura|EL||2001|2002|HON58R|Y|ID 13
+Acura|EL||2003|2005|HON66|Y|ID 13
+Acura|Integra||2000|2001|HON58R|Y|ID 13
+Acura|MDX||2001|2006|HON58R|Y|ID 13
+Acura|MDX||2007|2013|HON66|Y|ID 46
+Acura|NSX||1997|2005|HON58R|Y|ID 13
+Acura|RDX||2007|2012|HON66|Y|ID 46
+Acura|RL||1996|2004|HON58R|Y|ID 13
+Acura|RL||2005|2010|HON58R|Y|ID 46
+Acura|RSX||2002|2006|HON58R|Y|ID 13
+Acura|TL||1999|2003|HON58R|Y|ID 13
+Acura|TL||2004|2006|HON58R|Y|ID 46
+Acura|TL||2007|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Acura|TSX||2004|2007|HON58R|Y|ID 46
+Acura|TSX||2007|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Acura|ZDX||2010|2012|HON66|Y|ID 46
+Alfa Romeo|145||1994|1995|GT15R|Y|
+Alfa Romeo|145||1995|1998|GT15R|Y|ID 33
+Alfa Romeo|146||1995|1998|GT15R|Y|ID 33
+Alfa Romeo|155||1995|1998|GT15R|Y|ID 33
+Alfa Romeo|156||2001|2003|SIP22|Y|ID 46
+Alfa Romeo|156 Sport Wagon||2001|2007|SIP22|Y|ID 46
+Alfa Romeo|166||2000|2004|SIP16|Y|ID 46
+Alfa Romeo|166||2004|2008|SIP22|Y|ID 46
+Alfa Romeo|GTV||1995|1998|GT15R|Y|ID 33
+Alfa Romeo|Some Models||1995|2014|GT15R|Y|ללא שנת סיום, נכון ל-2014
+Alfa Romeo|Spider||1995|1998|GT15R|Y|ID 33
+Audi|80||1996|2014|HU49|Y|ID 13 · ללא שנת סיום, נכון ל-2014
+Audi|A2||2000|2005|HU66|Y|ID 48
+Audi|A3||1996|1997|HU66|Y|ID 13
+Audi|A3||1997|2004|HU66|Y|ID 48
+Audi|A4||1995|1996|HU49|Y|ID 13
+Audi|A4||1996|1997|HU66|Y|ID 13
+Audi|A4||1997|2004|HU66|Y|ID 48
+Audi|A6||1995|1996|HU49|Y|ID 13
+Audi|A6||1996|1997|HU66|Y|ID 13
+Audi|A6||1997|2004|HU66|Y|ID 48
+Audi|A8||1995|1996|HU49|Y|ID 13
+Audi|A8||1996|1997|HU66|Y|ID 13
+Audi|A8||1997|2004|HU66|Y|ID 48
+Audi|A8||2004|2014|HU66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Audi|Allroad||2000|2005|HU66|Y|ID 48
+Audi|Cabrio||1995|1996|HU49|Y|ID 13
+Audi|Cabrio||1996|1997|HU66|Y|ID 13
+Audi|Cabrio||1997|2014|HU66|Y|ID 48 · ללא שנת סיום, נכון ל-2014
+Audi|Coupé||1995|1996|HU49|Y|ID 13
+Audi|Coupé||1996|1997|HU66|Y|ID 13
+Audi|Coupé||1997|2014|HU66|Y|ID 48 · ללא שנת סיום, נכון ל-2014
+Audi|Coupé S2||1995|1996|HU49|Y|ID 13
+Audi|Coupé S2||1996|1997|HU66|Y|ID 13
+Audi|Coupé S2||1997|2014|HU66|Y|ID 48 · ללא שנת סיום, נכון ל-2014
+Audi|S3||2001|2004|HU66|Y|ID 48
+Audi|S4||2002|2005|HU66|Y|ID 48
+Audi|S6||1995|1996|HU49|Y|ID 13
+Audi|S6||1996|1997|HU66|Y|ID 13
+Audi|S6||1997|2014|HU66|Y|ID 48 · ללא שנת סיום, נכון ל-2014
+Audi|S8||1998|2014|HU66|Y|ID 48 · ללא שנת סיום, נכון ל-2014
+Audi|TT||1998|2004|HU66|Y|ID 48
+Buick|Allure||2010|2012|HU100|Y|ID 46
+Buick|Lacrosse||2010|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Buick|Regal||2011|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Buick|Verano||2012|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Cadillac|Catera||1997|2000|HU46|Y|ID 33
+Cadillac|SRX||2010|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Agile||2009|2014|HU100|Y|דרום אמריקה · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Astra||2001|2007|HU46|Y|דרום אמריקה · ID 40
+Chevrolet|Celta||2000|2014|HU46|Y|דרום אמריקה · ID 40 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Corsa||1995|1998|HU46|Y|דרום אמריקה · ID 33
+Chevrolet|Corsa||1995|1998|YM28|Y|דרום אמריקה · ID 33
+Chevrolet|Corsa||1998|1999|YM28|Y|דרום אמריקה · ID 40
+Chevrolet|Corsa||1998|1999|HU46|Y|דרום אמריקה · ID 40
+Chevrolet|Corsa||2000|2014|HU46|Y|דרום אמריקה · ID 40 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Corsa Hatch||2000|2014|HU46|Y|דרום אמריקה · ID 40 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Meriva||2002|2014|HU46|Y|דרום אמריקה · ID 40 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Montana||2003|2014|HU46|Y|דרום אמריקה · ID 40 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Omega||1995|1998|HU43|Y|דרום אמריקה · ID 33
+Chevrolet|Prisma||2006|2014|HU46|Y|דרום אמריקה · ID 40 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Vectra||2005|2014|HU46|Y|דרום אמריקה · ID 40 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Zafira||1999|2000|HU46|Y|דרום אמריקה · ID 40
+Chevrolet|Zafira||2001|2005|HU46|Y|דרום אמריקה · ID 40
+Chevrolet|Aveo||2004|2010|DWO4R|Y|שוק ארה״ב · ID 13
+Chevrolet|Camaro||2010|2014|HU100|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Caprice PPV||2011|2013|GM45|Y|שוק ארה״ב · ID 46
+Chevrolet|Captiva Sport||2012|2014|DWO5|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Colorado||2004|2012|TOY43R|Y|שוק ארה״ב
+Chevrolet|Epica||2004|2007|DWO5|Y|שוק ארה״ב · ID 13
+Chevrolet|Equinox||2010|2014|HU100|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Impala||2014|2014|HU100|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Malibu||2013|2014|HU100|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Optra||2004|2007|DWO4R|Y|שוק ארה״ב
+Chevrolet|Silverado||2004|2006|TOY43R|Y|שוק ארה״ב
+Chevrolet|Silverado||2014|2014|HU100|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Sonic||2012|2014|HU100|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Volt||2011|2014|HU100|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Aveo||2006|2011|DWO4R|Y|Daewoo · ID 48-A
+Chevrolet|Captiva||2006|2014|DWO5|Y|Daewoo · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Epica||2006|2014|DWO5|Y|Daewoo · ID 60 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Epica||2008|2014|DWO5|Y|Daewoo · ללא שנת סיום, נכון ל-2014
+Chevrolet|Evanda||2003|2006|DWO5|Y|Daewoo · ID 60
+Chevrolet|Kalos||2002|2006|DWO4R|Y|Daewoo · ID 48-A
+Chevrolet|Lacetti||2002|2004|DWO4R|Y|Daewoo · ID 48-A
+Chevrolet|Lacetti||2004|2009|DWO4R|Y|Daewoo · ID 60
+Chevrolet|Leganza||1997|2000|DWO5|Y|Daewoo · ID 13
+Chevrolet|Leganza||2000|2008|DWO5|Y|Daewoo · ID 48-A
+Chevrolet|Leganza (USA)||2001|2004|DWO5|Y|Daewoo · ID 13
+Chevrolet|Malibu||2012|2014|HU100|Y|Daewoo · ID 46 · ללא שנת סיום, נכון ל-2014
+Chevrolet|Nubira SW||2004|2009|DWO4R|Y|Daewoo · ID 60
+Chevrolet|Nubira||1997|2000|DWO4R|Y|Daewoo · ID 13
+Chevrolet|Nubira||2000|2002|DWO4R|Y|Daewoo · ID 48-A
+Chevrolet|Tacuma||2000|2008|DWO4R|Y|Daewoo · ID 48-A
+Chevrolet|Tacuma||2000|2002|DWO4R|Y|Daewoo
+Chevrolet|Volt||2012|2014|HU100|Y|Daewoo · ID 46 · ללא שנת סיום, נכון ל-2014
+Chrysler|200||2011|2014|CY24|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Chrysler|300||1998|2004|CY24|Y|ID 64
+Chrysler|300||2005|2008|CY24|Y|ID 46
+Chrysler|Aspen||2007|2009|CY24|Y|ID 46
+Chrysler|Cirrus||1999|2000|CY24|Y|ID 64
+Chrysler|Cirrus Convertible||2001|2002|CY24|Y|ID 64
+Chrysler|Cirrus Sedan||2001|2002|CY24|Y|ID 64
+Chrysler|Concorde||1998|2004|CY24|Y|ID 64
+Chrysler|LHS||1999|2001|CY24|Y|ID 64
+Chrysler|Neon||2000|2005|CY24|Y|ID 64
+Chrysler|New Yorker||1998|2001|CY24|Y|ID 64
+Chrysler|Pacifica||2004|2008|CY24|Y|ID 46
+Chrysler|PT Cruiser||2001|2005|CY24|Y|ID 64
+Chrysler|PT Cruiser||2006|2011|CY24|Y|ID 46
+Chrysler|PT Cruiser LE||2001|2005|CY24|Y|ID 64
+Chrysler|Sebring||2007|2011|CY24|Y|ID 46
+Chrysler|Sebring Convert||2001|2006|CY24|Y|ID 64
+Chrysler|Sebring Convert||2007|2011|CY24|Y|ID 46
+Chrysler|Sebring Sedan||1999|2006|CY24|Y|ID 64
+Chrysler|Stratus||1998|2006|CY24|Y|ID 64
+Chrysler|Town & Country||2001|2004|CY24|Y|ID 64
+Chrysler|Town & Country||2004|2007|CY24|Y|ID 46
+Chrysler|Vision||1998|2014|CY24|Y|ID 64 · ללא שנת סיום, נכון ל-2014
+Chrysler|Voyager||1998|2003|CY24|Y|ID 64
+Chrysler|Voyager||2004|2007|CY24|Y|ID 46
+Citroen|Berlingo||2002|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|C1||2004|2014|VA6|Y|ID 70 · ללא שנת סיום, נכון ל-2014
+Citroen|C2||2003|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|C3||2002|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|C3 Picasso||2008|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|C4||2005|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|C5||2006|2008|VA6|Y|ID 46
+Citroen|C5||2008|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|C6||2006|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|C8||2002|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|C-CROSSER||2007|2014|MIT11R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|C-ZERO||2011|2014|MIT11R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|Dispatch||2007|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|DS3||2010|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|DS4||2011|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|Jumper||1996|2001|GT10|Y|ID 13
+Citroen|Jumper||2006|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|Jumpy||2007|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Citroen|Relay||1996|2001|GT10|Y|ID 13
+Citroen|Relay||2006|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Daihatsu|Charade||1998|2004|TOY41R|Y|ID 4C
+Daihatsu|Charade||2011|2014|TOY47|Y|ID 70 · ללא שנת סיום, נכון ל-2014
+Daihatsu|Copen||2002|2014|TOY41R|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Daihatsu|Cuore||1995|1998|DH5R|Y|
+Daihatsu|Cuore||1998|2006|DH5R|Y|ID 4C
+Daihatsu|Cuore||1998|2006|TOY41R|Y|ID 4C
+Daihatsu|Cuore||2007|2014|TOY41R|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Daihatsu|Feroza||1995|1998|TOY41R|Y|ID 4C
+Daihatsu|Materia||2006|2014|TOY41R|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Daihatsu|Move||1997|2002|DH5R|Y|ID 4C
+Daihatsu|Sirion||1998|2004|TOY41R|Y|ID 4C
+Daihatsu|Sirion||2005|2014|TOY41R|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Daihatsu|Terios||1997|2005|TOY41R|Y|ID 4C
+Daihatsu|Terios||2006|2014|TOY41R|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Daihatsu|Trevis||2007|2014|TOY41R|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Daihatsu|YRV||2000|2005|TOY41R|Y|ID 4C
+Dodge|Avenger||2008|2014|CY24|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Dodge|Caliber||2007|2012|CY24|Y|ID 46
+Dodge|Caravan||2001|2003|CY24|Y|ID 64
+Dodge|Caravan||2004|2007|CY24|Y|ID 46
+Dodge|Charger||2005|2008|CY24|Y|ID 46
+Dodge|Dakota||2001|2004|CY24|Y|ID 64
+Dodge|Dakota||2005|2011|CY24|Y|ID 46
+Dodge|Durango||2001|2004|CY24|Y|ID 64
+Dodge|Durango||2005|2009|CY24|Y|ID 46
+Dodge|Intrepid||1998|2004|CY24|Y|ID 64
+Dodge|Intrepid Sedan, ES||2001|2004|CY24|Y|ID 64
+Dodge|Magnum||2005|2008|CY24|Y|ID 46
+Dodge|Neon||2000|2005|CY24|Y|ID 64
+Dodge|Nitro||2007|2012|CY24|Y|ID 46
+Dodge|Ram||2002|2005|CY24|Y|ID 64
+Dodge|Ram||2006|2011|CY24|Y|ID 46
+Dodge|Sprinter||2003|2006|YM15|Y|ID 12
+Dodge|Stratus Sedan||1998|2006|CY24|Y|ID 64
+Eagle|Vision||1998|2014|CY24|Y|ID 64 · ללא שנת סיום, נכון ל-2014
+Fiat|Barchetta||1995|2002|GT15R|Y|ID 13
+Fiat|Brava||1995|1996|GT15R|Y|ID 13
+Fiat|Brava||1997|2001|GT15R|Y|ID 11
+Fiat|Bravo||1995|1996|GT15R|Y|ID 13
+Fiat|Bravo||1997|2001|GT15R|Y|ID 11
+Fiat|Cinquecento||1995|1996|GT10|Y|ID 13
+Fiat|Cinquecento||1997|1998|GT15R|Y|ID 13
+Fiat|Coupé||1995|2000|GT15R|Y|ID 33
+Fiat|Croma||1995|1997|GT10|Y|ID 33
+Fiat|Doblò||2006|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Fiat|Ducato||1996|2001|GT10|Y|ID 13
+Fiat|Ducato||2006|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Fiat|Fiorino||1995|2002|GT10|Y|ID 11
+Fiat|Grande Punto||2005|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Fiat|Idea||2009|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Fiat|Marea||1996|2002|GT15R|Y|ID 11
+Fiat|Marengo||1996|2001|GT15R|Y|ID 13
+Fiat|Palio||1996|2001|GT15R|Y|ID 11
+Fiat|Palio (S.america)||1996|2001|GT15R|Y|
+Fiat|Panda||1995|2002|GT10|Y|ID 13
+Fiat|Panda||2002|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Fiat|Punto||1995|1999|GT15R|Y|ID 13
+Fiat|Punto EVO||2009|2012|SIP22|Y|ID 46
+Fiat|Scudo||2007|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Fiat|Sedici Diesel||2006|2014|HU133R|Y|ID 40 · ללא שנת סיום, נכון ל-2014
+Fiat|Seicento||1997|2000|GT15R|Y|ID 13
+Fiat|Some Models||1995|2014|GT15R|Y|ללא שנת סיום, נכון ל-2014
+Fiat|Tempra||1995|1996|GT15R|Y|ID 13
+Fiat|Ulysse||2002|2011|HU83|Y|ID 46
+Ford|BF Falcon||2005|2014|HU101|Y|אוסטרליה · ID 6F · ללא שנת סיום, נכון ל-2014
+Ford|Escape||2005|2014|FO38R|Y|אוסטרליה · ID 63 · ללא שנת סיום, נכון ל-2014
+Ford|Explorer||1998|2000|FO38R|Y|אוסטרליה · ID 4C
+Ford|Explorer||2001|2003|FO38R|Y|אוסטרליה · שוק ארה״ב · ID 60
+Ford|Explorer||2004|2014|FO38R|Y|אוסטרליה · ID 63 · ללא שנת סיום, נכון ל-2014
+Ford|Explorer Sport Trac||1998|2001|FO38R|Y|אוסטרליה · ID 4C
+Ford|Explorer Sport Trac||2002|2005|FO38R|Y|אוסטרליה · ID 60
+Ford|Falcon||1999|2006|FO21|Y|אוסטרליה · ID 60
+Ford|Focus||2000|2004|FO38R|Y|אוסטרליה · ID 60
+Ford|Taurus LX / SHO||1998|1999|FO38R|Y|אוסטרליה · ID 4C
+Ford|Territory||2004|2005|FO21|Y|אוסטרליה · ID 60
+Ford|Territory||2005|2014|HU101|Y|אוסטרליה · ID 6F · ללא שנת סיום, נכון ל-2014
+Ford|Tribute||2001|2003|FO38R|Y|אוסטרליה · ID 60
+Ford|Connect||2002|2014|FO21|Y|אירופה · ID 60 · ללא שנת סיום, נכון ל-2014
+Ford|Cougar||1997|2002|FO21|Y|אירופה · ID 4C
+Ford|Courier Kombi||1998|2002|FO21|Y|אירופה · ID 4C
+Ford|Escort||1995|2000|FO21|Y|אירופה · ID 4C
+Ford|Fiesta||1995|2002|FO21|Y|אירופה · ID 4C
+Ford|Focus C-MAX||2003|2010|HU101|Y|אירופה · ID 63
+Ford|Fusion||2002|2014|FO21|Y|אירופה · ID 63 · ללא שנת סיום, נכון ל-2014
+Ford|Galaxy||1995|1998|HU66|Y|אירופה · ID 33
+Ford|Galaxy||1998|2000|HU66|Y|אירופה · ID 42
+Ford|Galaxy||2000|2006|HU66|Y|אירופה
+Ford|KA||1996|2002|FO21|Y|אירופה · ID 4C
+Ford|KA||2002|2008|FO21|Y|אירופה · ID 60
+Ford|Maverick||1995|1997|NSN11|Y|אירופה · ID 33
+Ford|Mondeo||1995|2001|FO21|Y|אירופה · ID 4C
+Ford|Mondeo||2001|2007|FO21|Y|אירופה · ID 60
+Ford|Puma||1998|2002|FO21|Y|אירופה · ID 4C
+Ford|Scorpio||1995|1998|FO21|Y|אירופה · ID 4C
+Ford|Transit||1995|2000|FO21|Y|אירופה · ID 4C
+Ford|Transit||2007|2014|FO21|Y|אירופה · ID 63, 6F · ללא שנת סיום, נכון ל-2014
+Ford|C-MAX||2004|2007|FO10|Y|דרום אמריקה · ID 60
+Ford|EcoSport||2003|2007|FO10|Y|דרום אמריקה · ID 60
+Ford|Fiesta||2003|2014|FO10|Y|דרום אמריקה · ID 60 · ללא שנת סיום, נכון ל-2014
+Ford|Fiesta MAX||2005|2014|FO10|Y|דרום אמריקה · ID 60 · ללא שנת סיום, נכון ל-2014
+Ford|Focus||1998|2007|FO21|Y|דרום אמריקה · ID 60
+Ford|KA||2008|2014|FO21|Y|דרום אמריקה · ID 60 · ללא שנת סיום, נכון ל-2014
+Ford|Mondeo||2006|2007|FO21|Y|דרום אמריקה · ID 60
+Ford|Ranger||2004|2014|FO38R|Y|דרום אמריקה · ID 63 · ללא שנת סיום, נכון ל-2014
+Ford|Contour V6 LX||2008|2012|HU101|Y|שוק ארה״ב · ID 63
+Ford|Crown Victoria||2003|2010|HU101|Y|שוק ארה״ב · ID 63
+Ford|Crown Victoria||1998|2004|FO21|Y|שוק ארה״ב · ID 60
+Ford|Edge||2004|2010|HU101|Y|שוק ארה״ב · ID 63
+Ford|Edge||2002|2014|FO21|Y|שוק ארה״ב · ID 63 · ללא שנת סיום, נכון ל-2014
+Ford|Escape||1995|1998|HU66|Y|שוק ארה״ב · ID 33
+Ford|E-SERIES Van||1998|2000|HU66|Y|שוק ארה״ב · ID 42
+Ford|Excursion||2000|2006|HU66|Y|שוק ארה״ב
+Ford|Expedition||2006|2010|HU101|Y|שוק ארה״ב · ID 63
+Ford|Expedition||1996|2002|FO21|Y|שוק ארה״ב · ID 4C
+Ford|Explorer||1998|2001|FO38R|Y|שוק ארה״ב · ID 4C
+Ford|Explorer||2004|2010|FO38R|Y|שוק ארה״ב · ID 63
+Ford|Explorer Sport Trac||1999|2001|FO38R|Y|שוק ארה״ב · ID 4C
+Ford|Explorer Sport Trac||2002|2010|FO38R|Y|שוק ארה״ב · ID 63
+Ford|F-150||2001|2007|FO21|Y|שוק ארה״ב · ID 60
+Ford|F-150||2007|2010|HU101|Y|שוק ארה״ב · ID 63
+Ford|F-250||1998|2002|FO21|Y|שוק ארה״ב · ID 4C
+Ford|F-250||1995|1998|FO21|Y|שוק ארה״ב · ID 4C
+Ford|F-350||2006|2010|HU101|Y|שוק ארה״ב · ID 63
+Ford|F-350||1995|2000|FO21|Y|שוק ארה״ב · ID 4C
+Ford|Five Hundred||2000|2006|FO21|Y|שוק ארה״ב · ID 60
+Ford|Flex||2007|2014|FO21|Y|שוק ארה״ב · ID 63, 6F · ללא שנת סיום, נכון ל-2014
+Ford|Focus||2008|2014|HU101|Y|שוק ארה״ב · ID 63 · ללא שנת סיום, נכון ל-2014
+Ford|Freestar||1995|1997|NSN11|Y|שוק ארה״ב · ID 33
+Ford|Freestyle||1995|2001|FO21|Y|שוק ארה״ב · ID 4C
+Ford|Freestyle||2001|2007|FO21|Y|שוק ארה״ב · ID 60
+Ford|Fusion||2007|2010|HU101|Y|שוק ארה״ב · ID 63
+Ford|Fusion||1998|2002|FO21|Y|שוק ארה״ב · ID 4C
+Ford|Mustang||1998|2004|FO38R|Y|שוק ארה״ב · ID 4C
+Ford|Mustang||2005|2012|FO38R|Y|שוק ארה״ב · ID 63
+Ford|Mustang Cobra||1996|1997|FO38R|Y|שוק ארה״ב · ID 4C
+Ford|Mustang GT||1996|1997|FO38R|Y|שוק ארה״ב · ID 4C
+Ford|Ranger||1999|2000|FO38R|Y|שוק ארה״ב · ID 4C
+Ford|Ranger||2001|2010|FO38R|Y|שוק ארה״ב · ID 63
+Ford|Ranger XLT V6||1999|2000|FO38R|Y|שוק ארה״ב · ID 4C
+Ford|Taurus||2000|2003|FO38R|Y|שוק ארה״ב · ID 60
+Ford|Taurus||2004|2007|FO38R|Y|שוק ארה״ב · ID 63
+Ford|Taurus||2008|2011|FO38R|Y|שוק ארה״ב · ID 6F
+Ford|Taurus||2008|2009|FO38R|Y|שוק ארה״ב · ID 6A
+Ford|Taurus LX / SHO||1996|1999|FO38R|Y|שוק ארה״ב · ID 4C
+Ford|Thunderbird||2002|2005|FO38R|Y|שוק ארה״ב · ID 60, 63
+Ford|Windstar||1999|2000|FO38R|Y|שוק ארה״ב · ID 4C
+Ford|Windstar||2001|2003|FO38R|Y|שוק ארה״ב · ID 63
+GMC|Canyon||2004|2012|TOY43R|Y|
+GMC|Terrain||2010|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Holden|Astra||1995|1998|HU46|Y|ID 33
+Holden|Astra||1995|1998|YM28|Y|ID 33
+Holden|Astra||1998|2001|HU46|Y|ID 40
+Holden|Astra||1998|2000|HU46|Y|ID 40
+Holden|Astra||2001|2004|HU46|Y|ID 40
+Holden|Astra||2004|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Holden|Barina||1994|1995|HU46|Y|
+Holden|Barina||1995|1998|HU46|Y|ID 33
+Holden|Barina||1995|1998|YM28|Y|ID 33
+Holden|Barina||1998|1999|HU46|Y|ID 40
+Holden|Barina||1998|1999|YM28|Y|ID 40
+Holden|Barina||2006|2014|DWO4R|Y|ID 48 · ללא שנת סיום, נכון ל-2014
+Holden|Colorado||2008|2014|TOY43R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Holden|Combo||1998|2001|HU46|Y|ID 33
+Holden|Commodore VE||2006|2014|GM45|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Holden|Frontera||1999|2014|HON58R|Y|ID 48 · ללא שנת סיום, נכון ל-2014
+Holden|Vectra||1995|1998|HU43|Y|ID 33
+Holden|Vectra||1998|2004|HU43|Y|ID 40
+Holden|Vectra||1998|1999|HU43|Y|ID 40
+Holden|Vectra||2004|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Holden|Zafira||2004|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Accord||1999|2002|HON58R|Y|ID 48
+Honda|Accord||2003|2006|HON66|Y|ID 46, 48
+Honda|Accord||2008|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Accord Aerodeck||1995|1997|HON58R|Y|ID 13
+Honda|Accord Coupé||1995|2002|HON58R|Y|ID 13
+Honda|Civic||1995|1999|HON58R|Y|ID 13
+Honda|Civic||1999|2002|HON58R|Y|ID 48
+Honda|Civic||2002|2005|HON66|Y|ID 48
+Honda|Civic||2006|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Civic (Australia)||2002|2005|HON66|Y|ID 13
+Honda|Civic (Australia)||2003|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|CR-V||1997|1999|HON58R|Y|ID 13
+Honda|CR-V||1999|2001|HON58R|Y|ID 48
+Honda|CR-V||2002|2006|HON66|Y|ID 48, 13
+Honda|CR-V||2007|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|CR-V (Australia)||2002|2006|HON66|Y|ID 13
+Honda|CR-Z||2010|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|FR-V||2007|2014|HON66|Y|ID 8E · ללא שנת סיום, נכון ל-2014
+Honda|HR-V||1999|2005|HON58R|Y|ID 48
+Honda|Insight||2001|2005|HON58R|Y|ID 48
+Honda|Insight||2009|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Integra||1998|2001|HON58R|Y|ID 13
+Honda|Jazz||2001|2007|HON66|Y|ID 48
+Honda|Jazz||2009|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Jazz (Australia)||2001|2014|HON66|Y|ID 13 · ללא שנת סיום, נכון ל-2014
+Honda|Legend||1996|2004|HON58R|Y|ID 13
+Honda|Legend||2007|2014|HON66|Y|ID 8E · ללא שנת סיום, נכון ל-2014
+Honda|Logo||1999|2001|HON58R|Y|ID 48
+Honda|MDX (Australia)||2003|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|NSX||1997|2005|HON58R|Y|ID 13
+Honda|Passport||1998|2002|HON58R|Y|ID 13
+Honda|Prelude||1997|2001|HON58R|Y|ID 13
+Honda|S2000||2000|2003|HON58R|Y|ID 48
+Honda|S2000||2004|2005|HON66|Y|ID 48
+Honda|S2000||2006|2010|HON66|Y|ID 8E
+Honda|Shuttle||1995|2000|HON58R|Y|ID 13
+Honda|Shuttle||2000|2003|HON58R|Y|ID 48
+Honda|Stream||2001|2003|HON58R|Y|ID 48
+Honda|Stream||2008|2014|HON66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Accord||1998|2002|HON58R|Y|שוק ארה״ב · ID 13
+Honda|Accord||2003|2014|HON66|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Accord Crosst||2010|2014|HON66|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Civic||2001|2002|HON58R|Y|שוק ארה״ב · ID 13
+Honda|Civic||2003|2005|HON66|Y|שוק ארה״ב · ID 13
+Honda|CR-Z||2011|2014|HON66|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Element||2003|2005|HON66|Y|שוק ארה״ב · ID 13
+Honda|Element||2006|2011|HON66|Y|שוק ארה״ב · ID 46
+Honda|Fit||2007|2008|HON66|Y|שוק ארה״ב · ID 8E
+Honda|Fit||2009|2014|HON66|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Insight||2000|2006|HON58R|Y|שוק ארה״ב · ID 13
+Honda|Insight||2010|2014|HON66|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Odyssey||1998|2002|HON58R|Y|שוק ארה״ב · ID 13
+Honda|Odyssey||2003|2004|HON66|Y|שוק ארה״ב · ID 13
+Honda|Odyssey||2005|2014|HON66|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Pilot||2003|2005|HON66|Y|שוק ארה״ב · ID 13
+Honda|Pilot||2006|2014|HON66|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Prelude||1997|2002|HON58R|Y|שוק ארה״ב · ID 13
+Honda|Ridgeline||2005|2014|HON66|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|S2000||2000|2002|HON58R|Y|שוק ארה״ב · ID 13
+Honda|S2000||2003|2005|HON66|Y|שוק ארה״ב · ID 13
+Hyundai|Accent||1996|1999|HYN10|Y|ID 4C
+Hyundai|Accent||1999|2011|HYN6|Y|ID 46
+Hyundai|Atos||1997|2000|HYN10|Y|ID 4C
+Hyundai|Atos Prime||1999|2001|HYN10|Y|ID 4C
+Hyundai|Atos Prime||2002|2008|HYN10|Y|ID 46
+Hyundai|Azera||2005|2010|TOY40|Y|ID 46
+Hyundai|Coupe||1996|2001|HYN6|Y|ID 4C
+Hyundai|Coupe||2001|2009|HYN6|Y|ID 46
+Hyundai|Elantra||2000|2006|HYN6|Y|ID 46
+Hyundai|Elantra||2007|2014|HYN14R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Elantra Neos||2007|2014|TOY40|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Entourage||2007|2009|HYN14|Y|ID 46
+Hyundai|Excel||1996|1999|HYN10|Y|ID 4C
+Hyundai|Excel||1999|2014|HYN6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Galloper||1999|2003|HYN6|Y|ID 4C
+Hyundai|Genesis||2009|2014|TOY40|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Genesis C.PE||2010|2014|HYN14R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Getz||2002|2009|HYN6|Y|ID 46
+Hyundai|Grandeur||2006|2014|TOY40|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Grandeur XG (AUS)||1998|2005|HYN7R|Y|ID 60
+Hyundai|H-1||1999|2006|HYN6|Y|ID 4C
+Hyundai|H-1||2006|2014|HYN6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|H-1 Bus||2007|2014|HYN14|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|i10||2008|2014|HYN14|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|i20||2008|2014|TOY40|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|i20||2008|2014|TOY49|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|i30||2007|2011|TOY40|Y|ID 46
+Hyundai|i30||2007|2011|TOY49|Y|ID 46
+Hyundai|i40 (AUS)||2010|2014|TOY49|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|i45||2009|2014|TOY49|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Iload||2008|2014|HYN14R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Imax||2008|2014|HYN14R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Innovation||1999|2003|HYN6|Y|ID 4C
+Hyundai|ix20||2010|2014|TOY49|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|ix35||2010|2014|TOY49|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Lantra||1996|2000|HYN6|Y|ID 4C
+Hyundai|Lavita||2001|2010|HYN6|Y|ID 46
+Hyundai|Matrix||2002|2010|HYN6|Y|ID 46
+Hyundai|Pony||1995|1999|HYN10|Y|ID 4C
+Hyundai|Santa Fe||2000|2002|HYN7R|Y|ID 60
+Hyundai|Santa Fe||2002|2006|HYN6|Y|ID 46
+Hyundai|Santa Fe||2006|2014|HYN14R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Santamo||2000|2003|HYN6|Y|ID 4C
+Hyundai|Scoupe||1996|2014|HYN6|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Hyundai|Sonata||1996|1998|HYN7R|Y|ID 4C
+Hyundai|Sonata||1998|2004|HYN7R|Y|ID 60
+Hyundai|Sonata||2005|2014|HYN14R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Sonica||1996|1998|HYN7R|Y|ID 4C
+Hyundai|Sonica||1999|2004|HYN7R|Y|ID 60
+Hyundai|Starex||1998|2006|HYN12|Y|ID 4C
+Hyundai|Terracan||2001|2007|HYN6|Y|ID 46
+Hyundai|Tiburon||2001|2008|HYN6|Y|ID 46
+Hyundai|Trajet||2000|2006|HYN7R|Y|ID 60
+Hyundai|Tucson||2005|2009|HYN6|Y|ID 46
+Hyundai|Veracruz||2007|2014|HYN14R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|Verna||1996|1999|HYN10|Y|ID 4C
+Hyundai|Verna||1999|2014|HYN6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Hyundai|XG25/XG30||1998|2005|HYN7R|Y|ID 60
+Hyundai|XG300 (Canada)||1998|2005|HYN7R|Y|ID 60
+Infiniti|FX35||2003|2009|NSN14|Y|ID 46
+Infiniti|FX45||2003|2009|NSN14|Y|ID 46
+Infiniti|G20||2000|2002|NSN14|Y|ID 60
+Infiniti|G35||2003|2007|NSN14|Y|ID 46
+Infiniti|i30||1999|2000|NSN11|Y|ID 33
+Infiniti|i30||2001|2004|NSN14|Y|ID 60
+Infiniti|I35||2001|2004|NSN14|Y|ID 60
+Infiniti|M35||2003|2004|NSN14|Y|ID 46
+Infiniti|M45||2003|2006|NSN14|Y|ID 46
+Infiniti|Q45||1997|2000|NSN14|Y|ID 4C
+Infiniti|Q45||2001|2005|NSN14|Y|ID 46
+Infiniti|QX4||1997|1999|NSN14|Y|ID 4C
+Infiniti|QX4||1999|2003|NSN14|Y|ID 60
+Infiniti|QX56||2004|2007|NSN14|Y|ID 46
+Isuzu|Amigo||1998|2000|HON58R|Y|
+Isuzu|Axiom||2002|2002|HON58R|Y|
+Isuzu|BIG Horn||1998|2002|SZ12|Y|ID 64
+Isuzu|D-MAX||2002|2006|TOY43R|Y|
+Isuzu|D-MAX||2007|2014|TOY43R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Isuzu|I-280||2006|2007|TOY43R|Y|
+Isuzu|I-290||2007|2014|TOY43R|Y|ללא שנת סיום, נכון ל-2014
+Isuzu|I-350||2006|2007|TOY43R|Y|
+Isuzu|I-370||2007|2014|TOY43R|Y|ללא שנת סיום, נכון ל-2014
+Isuzu|Trooper||1998|2002|SZ12|Y|ID 64
+Iveco|35C11||2000|2014|GT10|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Iveco|Eurocargo||2002|2007|SIP22|Y|ID 46
+Iveco|Eurostar||1998|2002|GT10|Y|ID 46
+Iveco|New Daily||1998|2014|GT10|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Iveco|S-2000||1998|2014|GT10|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Iveco|Stralis||2002|2007|SIP22|Y|ID 46
+Jaguar|S-TYPE||2000|2008|FO21|Y|ID 60
+Jaguar|XJ||2003|2007|FO21|Y|ID 60
+Jaguar|X-TYPE||2002|2008|FO21|Y|ID 60
+Jeep|Cherokee||1998|2004|CY24|Y|ID 64
+Jeep|Cherokee||2005|2014|CY24|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Jeep|Cherokee Limited||1999|2005|CY24|Y|ID 64
+Jeep|CJ5,CJ7||1998|2005|CY24|Y|ID 64
+Jeep|CJ5,CJ7||2006|2014|CY24|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Jeep|Comanche||2006|2014|CY24|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Jeep|Commander||2006|2008|CY24|Y|ID 46
+Jeep|Compass||2007|2014|CY24|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Jeep|Grand Cherokee||2005|2008|CY24|Y|ID 46
+Jeep|Grand Cherokee Lux||1999|2005|CY24|Y|ID 64
+Jeep|Grand Cherokee Sport||1998|2004|CY24|Y|ID 64
+Jeep|Liberty||2002|2004|CY24|Y|ID 64
+Jeep|Liberty||2005|2014|CY24|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Jeep|Patriot||2007|2014|CY24|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Jeep|Wrangler||1998|2006|CY24|Y|ID 64
+Jeep|Wrangler||2006|2014|CY24|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Kia|Amanti||2004|2006|TOY40|Y|ID 60
+Kia|Amanti||2007|2010|TOY40|Y|ID 46
+Kia|Borrego||2009|2011|TOY49|Y|ID 46
+Kia|Carens||2001|2006|KIA3R|Y|ID 60, 46
+Kia|Carens||2006|2014|HYN14|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Kia|Carnival||2002|2005|KIA3R|Y|ID 46
+Kia|Carnival||2006|2014|HYN14|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Kia|Ceed||2007|2011|TOY40|Y|ID 46
+Kia|Ceed SW||2007|2011|TOY40|Y|ID 46
+Kia|Clarus||1998|2001|KIA3R|Y|ID 13
+Kia|Forte (CDN)||2008|2011|HYN14R|Y|ID 46
+Kia|Joice||2000|2003|KIA3R|Y|ID 60
+Kia|Magentis||2001|2006|KIA3R|Y|ID 46
+Kia|Magentis||2006|2008|HYN14R|Y|ID 46
+Kia|Magentis||2009|2011|TOY49|Y|ID 46
+Kia|Mentor||2002|2004|KIA3R|Y|ID 46
+Kia|Morning||2006|2014|HYN6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Kia|Opirus||2003|2006|TOY40|Y|ID 60
+Kia|Opirus||2007|2010|TOY49|Y|ID 46
+Kia|Optima||2001|2006|KIA3R|Y|ID 46
+Kia|Optima||2006|2014|HYN14|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Kia|Picanto||2004|2008|HYN6|Y|ID 46
+Kia|Picanto||2008|2011|TOY40|Y|ID 46
+Kia|Rio||2001|2005|KIA3R|Y|ID 60
+Kia|Rio||2006|2009|HYN15|Y|ID 46
+Kia|Rio||2010|2011|TOY49|Y|ID 46
+Kia|Rondo||2001|2006|KIA3R|Y|ID 60
+Kia|Rondo||2007|2010|HYN14R|Y|ID 46
+Kia|Rondo||2011|2014|TOY40|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Kia|Sedona||2002|2005|KIA3R|Y|ID 46
+Kia|Sedona||2006|2014|HYN14|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Kia|Sephia||2002|2004|KIA3R|Y|ID 46
+Kia|Shuma||1998|2001|KIA3R|Y|ID 13
+Kia|Sorento||2002|2009|HYN7R|Y|ID 46
+Kia|Sorento||2010|2014|TOY40|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Kia|Soul||2009|2014|HYN14R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Kia|Sportage||1998|1999|KIA3R|Y|ID 13
+Kia|Sportage||2001|2003|KIA3R|Y|ID 60
+Kia|Sportage||2006|2014|HYN6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Kia|Venga||2010|2014|HU134|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Lancia|Delta||2008|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Lancia|K||1995|2001|SIP16|Y|ID 33
+Lancia|K Coupé||1997|2001|SIP16|Y|ID 33
+Lancia|Musa||2009|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Lancia|Phedra||2002|2011|HU83|Y|ID 46
+Lancia|Some Models||1995|2014|GT15R|Y|ללא שנת סיום, נכון ל-2014
+Land Rover|Defender||1995|2003|NE75|Y|
+Land Rover|Discovery||1995|2004|NE75|Y|
+Land Rover|Discovery 3||2006|2009|HU101|Y|ID 46
+Land Rover|Freelander||2003|2006|NE75|Y|ID 46
+Land Rover|Range Rover Sport||2006|2009|HU101|Y|ID 46
+LDV|Convoy||1998|2000|FO19|Y|ID 4C
+LDV|Cub||1998|2000|FO19|Y|ID 4C
+Lexus|Altezza [J]||1999|2014|TOY48|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Lexus|Celsior [J]||1997|2014|TOY40|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Lexus|ES300||1998|2001|TOY40|Y|ID 4C
+Lexus|ES300||2002|2003|TOY48|Y|ID 4C
+Lexus|ES330||2004|2007|TOY48|Y|ID 68
+Lexus|Gs/ls/lx||1998|2014|TOY48|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Lexus|GS300/400 [J]||1998|2014|TOY48|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Lexus|GS300||1998|2005|TOY48|Y|ID 4C
+Lexus|GS300||2005|2007|TOY48|Y|ID 68
+Lexus|GS400||1998|2001|TOY48|Y|ID 4C
+Lexus|GS430||2001|2005|TOY48|Y|ID 4C
+Lexus|GS430||2005|2007|TOY48|Y|ID 68
+Lexus|GX470||2003|2007|TOY48|Y|ID 68
+Lexus|IS200||1999|2005|TOY48|Y|ID 4C
+Lexus|IS300||2001|2005|TOY48|Y|ID 4C
+Lexus|Land Cruiser [J]||1999|2014|TOY40|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Lexus|LS200||1999|2014|TOY48|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Lexus|LS400||1997|2000|TOY40|Y|ID 4C
+Lexus|LS400||1999|2003|TOY48|Y|ID 4C
+Lexus|LS430||2001|2006|TOY48|Y|ID 68
+Lexus|LX450||1998|2014|TOY40|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Lexus|LX470||1999|2000|TOY40|Y|ID 4C
+Lexus|LX470||2001|2002|TOY48|Y|ID 4C
+Lexus|LX470||2003|2008|TOY48|Y|ID 68
+Lexus|RX300||1999|2003|TOY48|Y|ID 4C
+Lexus|RX330||2004|2009|TOY48|Y|ID 68
+Lexus|RX350||2004|2011|TOY48|Y|ID 68
+Lexus|RX400H||2005|2009|TOY48|Y|ID 68
+Lexus|RX450H||2010|2014|TOY48|Y|ID 68 · ללא שנת סיום, נכון ל-2014
+Lexus|SC300/400||1998|2003|TOY40|Y|ID 4C
+Lexus|SC430||2002|2010|TOY48|Y|ID 68
+Lincoln|Aviator||2003|2007|FO38R|Y|ID 63
+Lincoln|Blackwood||2002|2003|FO38R|Y|ID 4C
+Lincoln|Continental||1998|2002|FO38R|Y|ID 4C
+Lincoln|Continental||2002|2004|FO38R|Y|ID 63
+Lincoln|LHS||1998|2014|FO38R|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Lincoln|LS||2000|2006|FO38R|Y|ID 60
+Lincoln|LS||2003|2006|FO38R|Y|ID 63
+Lincoln|Mark LT||2005|2009|FO38R|Y|ID 63
+Lincoln|MKX||2007|2010|FO38R|Y|ID 63
+Lincoln|MKZ||2006|2011|FO38R|Y|ID 63
+Lincoln|Navigator||1997|2002|FO38R|Y|ID 4C
+Lincoln|Navigator||2002|2008|FO38R|Y|ID 63
+Lincoln|Town Car||1998|2002|FO38R|Y|ID 4C
+Lincoln|Town Car||2003|2014|FO38R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Lincoln|Zephyr||2006|2014|FO38R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Suzuki|800||2007|2010|SZ18|Y|Maruti הודו · ID 65
+Suzuki|Alto||2007|2010|SZ11|Y|Maruti הודו · ID 65
+Suzuki|Alto K10||2010|2014|HU133R|Y|Maruti הודו · ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|A-STAR||2007|2014|HU133R|Y|Maruti הודו · ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|Esteem||2007|2014|SZ18R|Y|Maruti הודו · ID 65 · ללא שנת סיום, נכון ל-2014
+Suzuki|Omni||2007|2010|SZ18R|Y|Maruti הודו · ID 65
+Suzuki|Ritz||2007|2014|HU133R|Y|Maruti הודו · ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|Swift||2007|2014|HU133R|Y|Maruti הודו · ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|Swift [D]||2007|2009|HU133R|Y|Maruti הודו · ID 40
+Suzuki|SX4||2007|2014|HU133R|Y|Maruti הודו · ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|Versa||2007|2010|SZ11R|Y|Maruti הודו · ID 65
+Suzuki|Wagon R||2007|2010|SZ11R|Y|Maruti הודו · ID 65
+Suzuki|Wagon R||2010|2014|HU133R|Y|Maruti הודו · ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|ZEN Estilo||2007|2010|SZ11R|Y|Maruti הודו · ID 65
+Mazda|121||1997|2001|FO21|Y|ID 4C
+Mazda|323||1997|1999|MAZ24R|Y|ID 33
+Mazda|323||1998|1999|MAZ24R|Y|ID 12
+Mazda|626 ( ES, LS, LUX )||1998|1999|MAZ24R|Y|ID 33
+Mazda|CX-7||2007|2014|MAZ24R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Mazda|CX-9||2007|2014|MAZ24R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Mazda|Demio [J]||2003|2014|MAZ24R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Mazda|2||2003|2014|MAZ24R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Mazda|3||2004|2014|MAZ24R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Mazda|5||2005|2014|MAZ24R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Mazda|6||2003|2014|MAZ24R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Mazda|MX-5||1998|2000|MAZ24R|Y|ID 33
+Mazda|MX-5||2005|2014|MAZ24R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Mazda|RX-8||2004|2014|MAZ24R|Y|ID 63 · ללא שנת סיום, נכון ל-2014
+Mercedes|Vito||1996|2014|YM15|Y|ללא שנת סיום, נכון ל-2014
+Mercedes|Vito||1998|2014|YM15|Y|ID 13 · ללא שנת סיום, נכון ל-2014
+Mercedes|Vito||1999|2014|YM15|Y|ID 12 · ללא שנת סיום, נכון ל-2014
+Mercury|Cougar||1999|2002|FO26|Y|ID 4C
+Mercury|Grand Marquis||1998|2002|FO38R|Y|ID 4C
+Mercury|Grand Marquis||2003|2007|FO38R|Y|ID 63
+Mercury|Marauder||2003|2005|FO38R|Y|ID 63
+Mercury|Mariner||2005|2011|FO38R|Y|ID 63
+Mercury|Milan||2006|2011|FO38R|Y|ID 63
+Mercury|Montego||2005|2008|FO38R|Y|ID 63
+Mercury|Monterey||2004|2007|FO38R|Y|ID 63
+Mercury|Mountaineer||1998|2001|FO38R|Y|ID 4C
+Mercury|Mountaineer||2001|2011|FO38R|Y|ID 63
+Mercury|Mystique V6 LS||1997|2002|FO26|Y|ID 4C
+Mercury|Sable GS||1999|2000|FO38R|Y|ID 4C
+Mercury|Sable GS, LS||2000|2007|FO38R|Y|ID 63
+Mercury|Sable LS, SE, SHO||1996|2000|FO38R|Y|ID 4C
+Mitsubishi|380||2006|2014|MIT11R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Carisma||1996|2000|HU56R|Y|ID 73
+Mitsubishi|Carisma||2000|2004|HU56R|Y|
+Mitsubishi|Challenger||1999|2002|MIT8|Y|ID 60
+Mitsubishi|Challenger||2002|2003|MIT8|Y|ID 62
+Mitsubishi|Colt||1996|2000|MIT11R|Y|ID 4C
+Mitsubishi|Colt||2004|2014|HU56R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Diamante||2002|2006|MIT8|Y|ID 61
+Mitsubishi|Eclipse||1996|2000|MIT8|Y|ID 4C
+Mitsubishi|Eclipse||2001|2005|MIT8|Y|ID 61
+Mitsubishi|Eclipse||2008|2012|MIT11R|Y|ID 46
+Mitsubishi|Endeavor||2007|2011|MIT11R|Y|ID 46
+Mitsubishi|Express||1996|2014|MIT8|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Focus||1998|2014|MIT8|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Galant||1996|2000|MIT8|Y|ID 4C
+Mitsubishi|Galant||2002|2005|MIT8|Y|ID 61
+Mitsubishi|Galant||2006|2014|MIT11R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Galant (USA)||2008|2012|MIT11R|Y|ID 46
+Mitsubishi|Grandis||2003|2014|MIT11R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Mitsubishi|i-MiEV||2010|2014|MIT11R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Mitsubishi|L200||2002|2006|MIT8|Y|ID 61
+Mitsubishi|L200||2006|2014|MIT8|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Lancer||1996|2003|MIT11R|Y|ID 4C
+Mitsubishi|Lancer||2003|2006|MIT11R|Y|ID 61
+Mitsubishi|Lancer||2006|2014|MIT11R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Lancer SW||1996|2003|MIT11R|Y|ID 4C
+Mitsubishi|Magna||1999|2005|TOY40|Y|ID 46
+Mitsubishi|Mirage||1996|2002|MIT11R|Y|ID 4C
+Mitsubishi|Montero||1996|2000|MIT8|Y|ID 4C
+Mitsubishi|Montero||2001|2006|MIT8|Y|ID 60
+Mitsubishi|Montero||2002|2005|MIT8|Y|ID 61
+Mitsubishi|Montero||2002|2003|MIT8|Y|ID 62
+Mitsubishi|Montero IO||2000|2006|MIT11R|Y|ID 61
+Mitsubishi|Montero Sport||2000|2002|MIT8|Y|ID 60
+Mitsubishi|Montero Sport||2001|2004|MIT8|Y|ID 62
+Mitsubishi|Montero Sport||2002|2005|MIT8|Y|ID 61
+Mitsubishi|Nimbus||1998|1999|MIT8|Y|ID 4C
+Mitsubishi|Outlander||2000|2003|MIT8|Y|ID 60
+Mitsubishi|Outlander||2004|2006|MIT11R|Y|ID 61
+Mitsubishi|Outlander||2006|2014|MIT11R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Pajero||1996|2000|MIT8|Y|ID 4C
+Mitsubishi|Pajero||2000|2002|MIT8|Y|ID 60
+Mitsubishi|Pajero||2002|2003|MIT8|Y|ID 62
+Mitsubishi|Pajero||2002|2005|MIT8|Y|ID 61
+Mitsubishi|Pajero||2006|2014|MIT8|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Pajero IO||1999|2004|MIT11R|Y|ID 61
+Mitsubishi|Pajero Mini [J]||1999|2014|MIT11R|Y|ID 62 · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Pajero Pinin||1999|2004|MIT11R|Y|ID 62, 61
+Mitsubishi|Pajero Sport||1999|2002|MIT8|Y|ID 60
+Mitsubishi|Pajero Sport||2002|2003|MIT8|Y|ID 62
+Mitsubishi|Pajero Sport||2002|2006|MIT8|Y|ID 61
+Mitsubishi|Raider||2006|2010|CY24|Y|ID 46
+Mitsubishi|Shogun||1996|2000|MIT8|Y|ID 4C
+Mitsubishi|Shogun||2000|2002|MIT8|Y|ID 60
+Mitsubishi|Shogun||2002|2003|MIT8|Y|ID 62
+Mitsubishi|Shogun||2002|2005|MIT8|Y|ID 61
+Mitsubishi|Shogun Pinin||1999|2004|MIT11R|Y|ID 61
+Mitsubishi|Shogun Sport||1999|2002|MIT8|Y|ID 60
+Mitsubishi|Shogun Sport||2002|2003|MIT8|Y|ID 62
+Mitsubishi|Space Gear||1996|2014|MIT8|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Mitsubishi|Space Runner||1998|1999|MIT8|Y|ID 4C
+Mitsubishi|Space Star||1999|2005|HU56R|Y|
+Mitsubishi|Space Wagon||1998|1999|MIT8|Y|ID 4C
+Mitsubishi|Space Wagon||1999|2003|MIT8|Y|ID 60
+Mitsubishi|Verada||2002|2003|MIT8|Y|ID 61
+Mitsubishi|Verada (AUS)||2000|2002|TOY40|Y|ID 46
+Nissan|Almera||1999|2000|NSN14|Y|ID 41
+Nissan|Almera||2000|2003|NSN14|Y|ID 60
+Nissan|Almera||2003|2006|NSN14|Y|
+Nissan|Almera Tino||2000|2003|NSN14|Y|ID 60
+Nissan|Almera Tino||2004|2006|NSN14|Y|ID 46
+Nissan|Interstar||1998|2001|NE73|Y|ID 33
+Nissan|Interstar||2002|2010|NE72|Y|ID 46
+Nissan|Interstar||2002|2010|NE73|Y|ID 46
+Nissan|Maxima||1995|1999|NSN11|Y|ID 33
+Nissan|Maxima||2000|2003|NSN11|Y|ID 41
+Nissan|Micra||1996|1998|NSN11|Y|ID 33
+Nissan|Micra||1998|2000|NSN11|Y|ID 41
+Nissan|Micra||2000|2003|NSN11|Y|ID 60
+Nissan|Micra March [J]||1996|1998|NSN11|Y|ID 33
+Nissan|Micra March [J]||1998|2000|NSN11|Y|ID 41
+Nissan|Micra March [J]||2000|2003|NSN11|Y|ID 60
+Nissan|Micra Van||1998|2000|NSN11|Y|ID 41
+Nissan|Micra Van||2000|2003|NSN11|Y|ID 60
+Nissan|Murano||2003|2007|NSN14|Y|
+Nissan|Navara||2000|2003|NSN14|Y|ID 41
+Nissan|Navara||2003|2005|NSN14|Y|ID 60
+Nissan|NV400||2011|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|NX Almera||1995|1998|NSN11|Y|ID 33
+Nissan|NX Almera||1998|2000|NSN11|Y|ID 41
+Nissan|Patrol||1998|2003|NSN14|Y|ID 41
+Nissan|Patrol||2004|2014|NSN14|Y|ללא שנת סיום, נכון ל-2014
+Nissan|Pixo||2009|2014|HU133R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Primastar||2003|2014|NE72|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Primera||1995|1996|NSN11|Y|ID 33
+Nissan|Primera||1997|1998|NSN14|Y|ID 33
+Nissan|Primera||1998|2000|NSN14|Y|ID 60
+Nissan|Primera||2000|2002|NSN14|Y|ID 41
+Nissan|Primera||2002|2008|NSN14|Y|ID 46
+Nissan|Pulsar||1995|1996|NSN11|Y|ID 33
+Nissan|Pulsar||1997|1998|NSN14|Y|ID 33
+Nissan|Pulsar||1998|2000|NSN14|Y|ID 60
+Nissan|Pulsar||2000|2004|NSN14|Y|ID 41
+Nissan|Serena||1996|1999|NSN11|Y|ID 33
+Nissan|Sunny [J]||1996|1998|NSN11|Y|ID 33
+Nissan|Terrano II||1995|1998|NSN11|Y|ID 33
+Nissan|Terrano II||1998|2001|NSN11|Y|ID 41
+Nissan|Terrano II||2002|2006|NSN11|Y|ID 60
+Nissan|Vanette Cargo||1996|1999|NSN11|Y|ID 33
+Nissan|Vanette Cargo||1999|2000|NSN11|Y|ID 41
+Nissan|Vanette Cargo||2000|2014|NSN11|Y|ID 60 · ללא שנת סיום, נכון ל-2014
+Nissan|Vanette||2000|2014|NSN11|Y|ID 60 · ללא שנת סיום, נכון ל-2014
+Nissan|Xterra||2000|2004|NSN14|Y|ID 60
+Nissan|X-TRAIL [J]||1998|2000|NSN14|Y|ID 41
+Nissan|X-TRAIL||2001|2003|NSN14|Y|ID 60
+Nissan|X-TRAIL||2004|2014|NSN14|Y|ללא שנת סיום, נכון ל-2014
+Nissan|350Z||2003|2009|NSN14|Y|שוק ארה״ב · ID 46
+Nissan|Altima||2005|2006|NSN14|Y|שוק ארה״ב · ID 46
+Nissan|Armada||2004|2014|NSN14|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Cube||2009|2014|NSN14|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Frontier||2002|2005|NSN14|Y|שוק ארה״ב · ID 60
+Nissan|Frontier||2005|2014|NSN14|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Livina||2007|2014|NSN14|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Maxima||1995|2000|NSN11|Y|שוק ארה״ב · ID 33
+Nissan|Maxima||2000|2003|NSN14|Y|שוק ארה״ב · ID 60
+Nissan|Maxima||2004|2007|NSN14|Y|שוק ארה״ב · ID 46
+Nissan|Murano||2003|2008|NSN14|Y|שוק ארה״ב · ID 46
+Nissan|NV Series||2012|2014|NSN14|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Quest||2004|2010|NSN14|Y|שוק ארה״ב · ID 46
+Nissan|Rogue||2007|2014|NSN14|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Sentra||2007|2014|NSN14|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Tiida||2007|2014|NSN14|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Titan||2004|2014|NSN14|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Versa||2007|2014|NSN14|Y|שוק ארה״ב · ID 46 · ללא שנת סיום, נכון ל-2014
+Nissan|Xterra||2005|2012|NSN14|Y|שוק ארה״ב · ID 46
+Nissan|X-TRAIL||2005|2006|NSN14|Y|שוק ארה״ב · ID 60
+Opel|Agila||2000|2004|HU87R|Y|ID 40
+Opel|Agila||2000|2000|HU87R|Y|ID 40
+Opel|Agila||2004|2008|HU100|Y|ID 40
+Opel|Agila Diesel||2008|2014|HU133R|Y|ID 40 · ללא שנת סיום, נכון ל-2014
+Opel|Ampera||2012|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Opel|Antara||2007|2014|DWO5|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Opel|Astra||1995|1998|HU46|Y|ID 33
+Opel|Astra||1995|1998|YM28|Y|ID 33
+Opel|Astra||1998|2001|HU46|Y|ID 40
+Opel|Astra||1998|2000|HU46|Y|ID 40
+Opel|Astra||1998|2000|YM28|Y|ID 40
+Opel|Astra||2001|2004|HU46|Y|ID 40
+Opel|Cabrio||2013|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Opel|Calibra||1995|1998|HU43|Y|ID 33
+Opel|Combo||1998|2002|HU46|Y|ID 33
+Opel|Combo||1998|2002|NE73|Y|ID 33
+Opel|Combo||2002|2014|HU46|Y|ID 40 · ללא שנת סיום, נכון ל-2014
+Opel|Corsa||1995|1998|HU46|Y|ID 33
+Opel|Corsa||1995|1998|YM28|Y|ID 33
+Opel|Corsa||1998|1999|HU46|Y|ID 40
+Opel|Corsa||1998|2000|HU46|Y|ID 40
+Opel|Corsa||2000|2004|HU46|Y|ID 40
+Opel|Corsa||2004|2006|HU100|Y|ID 40
+Opel|Frontera||1999|2003|HON58R|Y|ID 48
+Opel|Insignia||2008|2014|HU100|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Opel|Meriva||2004|2010|HU100|Y|ID 40
+Opel|Movano||1998|2001|NE73|Y|ID 33
+Opel|Movano||2002|2010|NE72|Y|ID 46
+Opel|Movano||2002|2010|NE73|Y|ID 46
+Opel|Movano||2011|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Opel|Omega||1995|1998|HU43|Y|ID 33
+Opel|Omega||1998|2001|HU46|Y|ID 40
+Opel|Omega||1998|1999|HU46|Y|ID 40
+Opel|Omega||1998|1999|YM28|Y|ID 40
+Opel|Signum||2003|2008|HU100|Y|ID 46
+Opel|Signum||2003|2005|HU43|Y|ID 46
+Opel|Sintra||1997|1999|HU43|Y|ID 33
+Opel|Speedster||2001|2005|HU46|Y|ID 40
+Opel|Tigra||1995|1998|HU46|Y|ID 33
+Opel|Tigra||1995|1998|YM28|Y|ID 33
+Opel|Tigra||1998|2001|HU46|Y|ID 40
+Opel|Tigra||1998|2000|HU46|Y|ID 40
+Opel|Tigra||2001|2002|HU46|Y|ID 40
+Opel|Tigra||2004|2009|HU100|Y|ID 40
+Opel|Vectra||1995|1998|HU43|Y|ID 33
+Opel|Vectra||1998|2001|HU43|Y|ID 40
+Opel|Vectra||1998|2000|HU43|Y|ID 40
+Opel|Vectra||2001|2004|HU46|Y|ID 40
+Opel|Vectra||2002|2005|HU43|Y|ID 46
+Opel|Vectra||2004|2008|HU100|Y|ID 46
+Opel|Vivaro||2002|2014|NE72|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Opel|Zafira||1999|2001|HU43|Y|ID 40
+Opel|Zafira||2001|2005|HU46|Y|ID 40
+Peugeot|106||1997|2000|NE72|Y|ID 33
+Peugeot|106||2000|2004|NE73|Y|ID 46
+Peugeot|107||2005|2014|VA6|Y|ID 70 · ללא שנת סיום, נכון ל-2014
+Peugeot|206||1998|2001|NE72|Y|ID 45
+Peugeot|206||2001|2009|NE73|Y|ID 46
+Peugeot|206 Cabrio||2001|2002|NE72|Y|ID 45
+Peugeot|206 Cabrio||2002|2007|NE73|Y|ID 46
+Peugeot|206 Plus||2009|2014|NE73|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|207||2006|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|306 [SB]||1997|2002|NE72|Y|ID 33
+Peugeot|306 [SC]||1997|2002|NE72|Y|ID 33
+Peugeot|307||2001|2009|HU83|Y|ID 46
+Peugeot|308||2007|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|407||2004|2011|VA6|Y|ID 46
+Peugeot|508||2011|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|807||2002|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|1007||2004|2010|VA6|Y|ID 46
+Peugeot|3008||2009|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|4007||2007|2014|MIT11R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|5008||2009|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|Boxer||1996|2001|GT10|Y|ID 13
+Peugeot|Boxer||2006|2014|SIP22|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|Expert||2007|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|Ion||2011|2014|MIT11R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|Partner||2002|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Peugeot|Ranch||2002|2007|VA6|Y|ID 46
+Peugeot|RCZ||2010|2014|HU83|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Plymouth|Breeze||1999|2001|CY24|Y|ID 64
+Plymouth|Neon||2000|2001|CY24|Y|ID 64
+Plymouth|Prowler||2000|2002|CY24|Y|ID 64
+Pontiac|G3||2010|2010|DWO4R|Y|ID 48-A
+Pontiac|G8||2008|2009|GM45|Y|ID 46
+Pontiac|Vibe||2009|2010|TOY43|Y|ID 67
+Porsche|911||1998|1999|HU66|Y|ID 13
+Porsche|Boxster||1997|1998|HU66|Y|ID 13
+Porsche|Cayman||2009|2014|HU66|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Proton|415||1996|1998|PO1R|Y|ID 4C
+Proton|416||1996|1998|PO1R|Y|ID 4C
+Renault|Avantime||2001|2003|NE73|Y|ID 60
+Renault|Clio||1995|2001|NE73|Y|ID 33
+Renault|Clio||1995|2001|VAC102|Y|ID 33
+Renault|Clio II||2001|2012|NE72|Y|ID 46
+Renault|Clio III||2006|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Renault|Espace III||1997|2002|NE73|Y|ID 33
+Renault|Kangoo||1998|2001|VAC102|Y|ID 33
+Renault|Kangoo||2011|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Renault|Laguna||1995|2000|NE73|Y|ID 33
+Renault|Laguna||1995|2000|VAC102|Y|ID 33
+Renault|Master||1998|2001|NE73|Y|ID 33
+Renault|Master||2002|2010|NE72|Y|ID 46
+Renault|Master||2002|2010|NE73|Y|ID 46
+Renault|Master||2011|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Renault|Maxity||2007|2014|NSN19|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Renault|Megane||1996|1998|NE73|Y|ID 33
+Renault|Megane||1998|2000|NE73|Y|ID 64
+Renault|Megane||2000|2003|NE73|Y|ID 60
+Renault|Modus||2004|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Renault|Safrane||1995|2001|NE73|Y|ID 33
+Renault|Safrane||1995|2001|VAC102|Y|ID 33
+Renault|Thalia||2001|2008|NE72|Y|ID 46
+Renault|Trafic||2002|2014|NE72|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Renault|Twingo||1995|2001|VAC102|Y|ID 33
+Renault|Twingo||2007|2014|VA6|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Dacia|Dokker||2012|2014|HU136|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Dacia|Lodgy||2012|2014|HU136|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Dacia|Logan||2006|2014|VAC102|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Dacia|Sandero||2008|2014|VAC102|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Dacia|Sandero||2010|2014|HU136|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Renault|Symbol||2010|2014|NE72|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Saturn|Astra||2008|2009|HU100|Y|ID 46
+Saturn|VUE||2008|2010|DWO5|Y|ID 46
+Scion|TC||2005|2010|TOY43|Y|ID 67
+Scion|XA||2004|2007|TOY43|Y|ID 67
+Scion|XB||2004|2008|TOY43|Y|
+Scion|XD||2008|2012|TOY43|Y|ID 67
+Seat|Alhambra||1996|1998|HU66|Y|ID 33
+Seat|Alhambra||1998|2000|HU66|Y|ID 42
+Seat|Alhambra||2000|2005|HU66|Y|
+Seat|Alhambra||2006|2010|HU66|Y|ID 48
+Seat|Altea||2004|2008|HU66|Y|
+Seat|Altea||2004|2005|HU66|Y|ID 48
+Seat|Altea XL||2006|2008|HU66|Y|
+Seat|Arosa||1997|1999|HU66|Y|ID 33
+Seat|Arosa||1999|2001|HU66|Y|ID 42
+Seat|Arosa||2001|2005|HU66|Y|
+Seat|Cordoba||1995|1998|HU49|Y|ID 33
+Seat|Cordoba||1999|2002|HU66|Y|ID 42
+Seat|Cordoba||2002|2009|HU66|Y|ID 48
+Seat|Ibiza||1995|1998|HU49|Y|ID 33
+Seat|Ibiza||1998|2002|HU66|Y|ID 42
+Seat|Ibiza||2002|2009|HU66|Y|ID 48
+Seat|Inca||1996|1998|HU49|Y|ID 33
+Seat|Inca||1998|2000|HU66|Y|ID 42
+Seat|Inca||2000|2003|HU66|Y|
+Seat|Leon||2000|2005|HU66|Y|ID 48
+Seat|Marbella||1997|1998|HU49|Y|ID 11
+Seat|Toledo||1995|1999|HU49|Y|ID 33
+Seat|Toledo||1997|1999|HU66|Y|ID 13
+Seat|Toledo||2000|2004|HU66|Y|ID 48
+Seat|Toledo||2005|2008|HU66|Y|
+Skoda|Fabia||2000|2006|HU66|Y|ID 48
+Skoda|Felicia||1998|2001|HU66|Y|ID 33
+Skoda|Felicia||1999|2001|HU66|Y|ID 48
+Skoda|Octavia||1997|2001|HU66|Y|ID 13
+Skoda|Octavia||2001|2004|HU66|Y|ID 48
+Skoda|Octavia||2004|2006|HU66|Y|
+Skoda|PICK-UP||1998|2000|HU66|Y|ID 33
+Skoda|Roomster||2006|2008|HU66|Y|
+Skoda|Roomster Scout||2007|2008|HU66|Y|
+Skoda|Superb||2002|2007|HU66|Y|ID 48
+Smart|Forfour||2004|2006|HU56R|Y|ID 46
+SsangYong|Actyon||2007|2014|SSY3|Y|ID 60 · ללא שנת סיום, נכון ל-2014
+SsangYong|Kyron||2005|2014|SSY3|Y|ID 60 · ללא שנת סיום, נכון ל-2014
+SsangYong|Rexton||2006|2014|SSY3|Y|ID 60 · ללא שנת סיום, נכון ל-2014
+Subaru|B9 Tribeca||2006|2011|NSN19|Y|ID 62
+Subaru|B9 Tribeca||2007|2014|DAT17|Y|ID 62 · ללא שנת סיום, נכון ל-2014
+Subaru|Baja||2005|2007|NSN19|Y|ID 62
+Subaru|Forester||1998|2003|NSN14|Y|ID 60
+Subaru|Forester||2004|2007|NSN19|Y|ID 62
+Subaru|Forester||2008|2014|DAT17|Y|ID 62 · ללא שנת סיום, נכון ל-2014
+Subaru|Forester (AUS)||1998|2004|NSN19|Y|ID 60
+Subaru|G3X Justy||2004|2007|HU87R|Y|ID 65
+Subaru|Impreza||1996|2000|NSN11|Y|ID 33
+Subaru|Impreza||1998|2003|NSN14|Y|ID 60
+Subaru|Impreza||2004|2007|NSN19|Y|ID 62
+Subaru|Impreza||2007|2014|DAT17|Y|ID 62 · ללא שנת סיום, נכון ל-2014
+Subaru|Impreza (AUS)||1998|2004|NSN19|Y|ID 60
+Subaru|Justy||1996|2003|SZ12|Y|ID 4C
+Subaru|Legacy||1996|1998|NSN11|Y|ID 33
+Subaru|Legacy||1998|2003|NSN14|Y|ID 60
+Subaru|Legacy||2004|2014|DAT17|Y|ID 60 · ללא שנת סיום, נכון ל-2014
+Subaru|Legacy||2005|2014|DAT17|Y|ID 62 · ללא שנת סיום, נכון ל-2014
+Subaru|Liberty (AUS)||1998|2003|NSN19|Y|ID 60
+Subaru|Outback||1996|1998|NSN11|Y|ID 33
+Subaru|Outback||1998|2003|NSN14|Y|ID 60
+Subaru|Outback||2003|2014|DAT17|Y|ID 60 · ללא שנת סיום, נכון ל-2014
+Subaru|Outback||2005|2014|DAT17|Y|ID 62 · ללא שנת סיום, נכון ל-2014
+Subaru|Outback (AUS)||1998|2003|NSN19|Y|ID 60
+Subaru|Some Models||2000|2014|NSN19|Y|ללא שנת סיום, נכון ל-2014
+Suzuki|Alto||1996|2002|SZ11R|Y|ID 4C
+Suzuki|Alto||1996|2002|SZ12|Y|ID 4C
+Suzuki|Alto||2002|2008|SZ11|Y|ID 65
+Suzuki|Alto||2002|2008|SZ11R|Y|ID 65
+Suzuki|Alto||2009|2014|HU133R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|Baleno||1996|2001|SZ11R|Y|ID 4C
+Suzuki|Baleno||1996|2001|SZ12|Y|ID 4C
+Suzuki|Equator||2009|2014|NSN14|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|Escudo [J]||1996|2002|SZ11R|Y|ID 4C
+Suzuki|Escudo [J]||1996|2002|SZ12|Y|ID 4C
+Suzuki|Forenza||2004|2008|DWO4R|Y|
+Suzuki|Grand Vitara||1996|2002|SZ11R|Y|ID 4C
+Suzuki|Grand Vitara||1996|2002|SZ12|Y|ID 4C
+Suzuki|Grand Vitara||2002|2008|SZ11R|Y|ID 46
+Suzuki|Grand Vitara||2006|2008|SZ22|Y|ID 46
+Suzuki|Grand Vitara||2008|2014|HU133R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|Ignis||2000|2005|HU87R|Y|ID 65
+Suzuki|Ignis||2000|2008|SZ11R|Y|ID 65
+Suzuki|Ignis||2000|2000|HU87R|Y|ID 40
+Suzuki|Ignis||2003|2008|HU133R|Y|ID 65
+Suzuki|Jimny||1999|2002|SZ11R|Y|ID 4C
+Suzuki|Jimny||2002|2014|HU133R|Y|ID 65 · ללא שנת סיום, נכון ל-2014
+Suzuki|Jimny||2002|2014|SZ11R|Y|ID 65 · ללא שנת סיום, נכון ל-2014
+Suzuki|Jimny Diesel||2002|2014|HU87R|Y|ID 33 · ללא שנת סיום, נכון ל-2014
+Suzuki|Jimny Diesel||2002|2014|SZ11R|Y|ID 33 · ללא שנת סיום, נכון ל-2014
+Suzuki|Liana||2001|2005|SZ22|Y|ID 65
+Suzuki|Liana||2006|2007|SZ22|Y|ID 66
+Suzuki|Reno||2005|2008|DWO4R|Y|
+Suzuki|Splash Diesel||2008|2014|HU133R|Y|ID 40 · ללא שנת סיום, נכון ל-2014
+Suzuki|Swift||1996|2005|SZ11R|Y|ID 4C
+Suzuki|Swift||1996|2005|SZ12|Y|ID 4C
+Suzuki|Swift||2005|2014|HU133R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|Swift||2005|2014|SZ22|Y|ID 66 · ללא שנת סיום, נכון ל-2014
+Suzuki|SX4||2006|2014|HU133R|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Suzuki|SX4 Diesel||2006|2014|HU133R|Y|ID 40 · ללא שנת סיום, נכון ל-2014
+Suzuki|Verona||2004|2007|DWO5|Y|
+Suzuki|Vitara||1996|2002|SZ11R|Y|ID 4C
+Suzuki|Vitara||1996|2002|SZ12|Y|ID 4C
+Suzuki|Vitara||2002|2008|SZ11R|Y|ID 46
+Suzuki|Wagon R||1998|2000|SZ11R|Y|ID 4C
+Suzuki|Wagon R||2000|2000|HU87R|Y|ID 40
+Suzuki|Wagon R||2000|2008|HU87R|Y|ID 40
+Tata|Aria||2010|2014|TAT1|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Tata|Indica||2000|2014|TAT1|Y|ללא שנת סיום, נכון ל-2014
+Tata|Indica||2008|2014|TAT1|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Tata|Indigo||2008|2014|TAT1|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Tata|Manza||2009|2014|TAT1|Y|ID 46 · ללא שנת סיום, נכון ל-2014
+Toyota|4RUNNER||1999|2002|TOY43|Y|ID 4C
+Toyota|Alphard||2005|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Aurion (AUS)||2006|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Auris||2006|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Auris (EU)||2007|2014|TOY47|Y|ID 70 · ללא שנת סיום, נכון ל-2014
+Toyota|Avensis||1998|2000|TOY47|Y|ID 4C
+Toyota|Avensis||2000|2003|TOY47|Y|ID 60
+Toyota|Avensis||2003|2014|TOY47|Y|ID 70 · ללא שנת סיום, נכון ל-2014
+Toyota|Aygo||2005|2014|VA6|Y|ID 70 · ללא שנת סיום, נכון ל-2014
+Toyota|Camry||1996|2005|TOY43|Y|ID 4C
+Toyota|Camry||2006|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Carina||1996|2000|TOY47|Y|ID 4C
+Toyota|Carina||1996|2000|TOY43|Y|ID 33
+Toyota|Celica||1996|2000|TOY43|Y|ID 33
+Toyota|Celica||2000|2005|TOY43|Y|ID 4C
+Toyota|Century||1998|2014|TOY40|Y|ID 4C · ללא שנת סיום, נכון ל-2014
+Toyota|Corolla||1996|2006|TOY43|Y|ID 4C
+Toyota|Corolla||1996|1999|TOY46R|Y|ID 4C
+Toyota|Corolla||1999|2006|TOY47|Y|ID 4C
+Toyota|Corolla||2007|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Corolla (S.Africa)||2008|2014|TOY47|Y|ID 70 · ללא שנת סיום, נכון ל-2014
+Toyota|Echo||1999|2005|TOY41R|Y|ID 4C
+Toyota|Echo Verso||2002|2005|TOY43|Y|ID 4C
+Toyota|FJ Cruiser||2007|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Fortuner||2007|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Hiace||1995|2006|TOY43|Y|ID 4C
+Toyota|Hiace||2007|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Hilux||2005|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Innova Kijang||2005|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|iQ||2008|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Land Cruiser 90||1996|2002|TOY43|Y|ID 4C
+Toyota|Land Cruiser 100||1998|2000|TOY40|Y|ID 4C
+Toyota|Land Cruiser 100||1998|2002|TOY43|Y|ID 4C
+Toyota|Land Cruiser 100||2000|2002|TOY48|Y|ID 4C
+Toyota|Land Cruiser 100||2003|2008|TOY43|Y|ID 67
+Toyota|Land Cruiser 100 (AUS)||2003|2014|TOY48|Y|ID 60 · ללא שנת סיום, נכון ל-2014
+Toyota|Land Cruiser 120||2002|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Land Cruiser Prado||2002|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|MR2||1997|2007|TOY41R|Y|ID 4C
+Toyota|Picnic||1996|2003|TOY43|Y|ID 4C
+Toyota|Previa||2003|2008|TOY43|Y|ID 67
+Toyota|Prius||2000|2003|TOY43|Y|ID 4C
+Toyota|RAV4||1996|2004|TOY43|Y|ID 4C
+Toyota|RAV4||2005|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Reiz||2005|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Starlet||1997|1999|TOY41R|Y|ID 33
+Toyota|T.U.V.||2003|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Tarago||2003|2008|TOY43|Y|ID 67
+Toyota|Vios||2007|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Wish||2004|2014|TOY43|Y|ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Yaris||1999|2005|TOY41R|Y|ID 4C
+Toyota|Yaris||1999|2005|TOY47|Y|ID 4C
+Toyota|Yaris||2005|2011|TOY47|Y|ID 70
+Toyota|Alphard||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Aristo||1998|2005|TOY48|Y|שוק יפן · ID 4C
+Toyota|BB||2000|2005|TOY43|Y|שוק יפן · ID 67
+Toyota|Brevis||2001|2007|TOY48|Y|שוק יפן · ID 4C
+Toyota|Caldina||2002|2004|TOY43|Y|שוק יפן · ID 4C
+Toyota|Celsior||1998|2004|TOY40|Y|שוק יפן · ID 4C
+Toyota|Celsior||1998|2004|TOY48|Y|שוק יפן · ID 4C
+Toyota|Corolla Fielder||2004|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Corolla Runx||2004|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Corolla Spacio||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Crown||1999|2005|TOY48|Y|שוק יפן · ID 4C
+Toyota|Dyna||2008|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Estima||2001|2003|TOY43|Y|שוק יפן · ID 4C
+Toyota|Estima||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Fun Cargo||2003|2005|TOY43|Y|שוק יפן · ID 67
+Toyota|Gaia||1999|2004|TOY43|Y|שוק יפן · ID 4C
+Toyota|Ipsum||1996|2003|TOY43|Y|שוק יפן · ID 4C
+Toyota|Ipsum||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Isis||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|IST||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Kluger||2001|2003|TOY43|Y|שוק יפן · ID 4C
+Toyota|Kluger||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Land Cruiser Prado||2000|2002|TOY43|Y|שוק יפן · ID 4C
+Toyota|Land Cruiser Prado||2000|2002|TOY48|Y|שוק יפן · ID 4C
+Toyota|Land Cruiser Prado||2002|2005|TOY43|Y|שוק יפן · ID 67
+Toyota|Mark 2||2000|2006|TOY43|Y|שוק יפן · ID 4C
+Toyota|Mark X||2004|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Noah||2004|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Open Deck||2000|2005|TOY43|Y|שוק יפן · ID 67
+Toyota|Origin||2000|2014|TOY48|Y|שוק יפן · ID 4C · ללא שנת סיום, נכון ל-2014
+Toyota|Platz||1999|2002|TOY41R|Y|שוק יפן · ID 4C
+Toyota|Platz||2003|2005|TOY43|Y|שוק יפן · ID 67
+Toyota|Progrès NC300||1998|2006|TOY48|Y|שוק יפן · ID 4C
+Toyota|Pronard||2000|2002|TOY43|Y|שוק יפן · ID 4C
+Toyota|Raum||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|RAV4||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Regiusace||2007|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Sienta||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Toyoace||2008|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Vanguard||2005|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Verossa||2001|2004|TOY43|Y|שוק יפן · ID 4C
+Toyota|Vitz||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Voxy||2004|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Windom||2001|2004|TOY48|Y|שוק יפן · ID 4C
+Toyota|Wish||2003|2014|TOY43|Y|שוק יפן · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|4RUNNER||2003|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Avalon||1998|2004|TOY43|Y|שוק ארה״ב · ID 4C
+Toyota|Avalon||2005|2011|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Avanza||2004|2014|TOY43|Y|שוק ארה״ב · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Camry||1998|2004|TOY43|Y|שוק ארה״ב · ID 4C
+Toyota|Camry||2003|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Corolla||2005|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|FJ Cruiser||2007|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Hiace||2006|2014|TOY43|Y|שוק ארה״ב · ID 67 · ללא שנת סיום, נכון ל-2014
+Toyota|Highlander||2001|2003|TOY43|Y|שוק ארה״ב · ID 4C
+Toyota|Highlander||2004|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Land Cruiser||2003|2008|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Matrix||2005|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|MR2||2001|2005|TOY41R|Y|שוק ארה״ב · ID 4C
+Toyota|Prius||2001|2003|TOY43|Y|שוק ארה״ב · ID 4C
+Toyota|Prius||2004|2008|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|RAV4||2006|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Sequoia||2001|2002|TOY43|Y|שוק ארה״ב · ID 4C
+Toyota|Sequoia||2003|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Sienna||1999|2003|TOY43|Y|שוק ארה״ב · ID 4C
+Toyota|Sienna||2004|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Solara||2002|2003|TOY43|Y|שוק ארה״ב · ID 4C
+Toyota|Solara||2004|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Tacoma||2005|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Tundra||2005|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Venza||2009|2010|TOY43|Y|שוק ארה״ב · ID 67
+Toyota|Yaris||2007|2011|TOY43|Y|שוק ארה״ב · ID 67
+Volkswagen|Beetle||1998|2004|HU66|Y|ID 48
+Volkswagen|Beetle||2005|2008|HU66|Y|
+Volkswagen|Bora||1998|2005|HU66|Y|ID 48
+Volkswagen|Cabrio||2000|2005|HU66|Y|
+Volkswagen|Caddy||1995|1998|HU49|Y|ID 33
+Volkswagen|Caddy||1998|2000|HU49|Y|ID 42
+Volkswagen|Caddy||2000|2003|HU49|Y|
+Volkswagen|Caddy||2004|2007|HU66|Y|
+Volkswagen|Cross Golf||2006|2007|HU66|Y|
+Volkswagen|Eos||2006|2007|HU66|Y|
+Volkswagen|Euro Van||2000|2004|HU66|Y|ID 48
+Volkswagen|Fox||2005|2008|HU66|Y|ID 48
+Volkswagen|Golf||1995|1998|HU49|Y|ID 33
+Volkswagen|Golf||1998|2004|HU66|Y|ID 48
+Volkswagen|Golf||2004|2008|HU66|Y|
+Volkswagen|Golf Cabrio||1995|1998|HU49|Y|ID 33
+Volkswagen|Golf Cabrio||1998|2000|HU66|Y|ID 42
+Volkswagen|Golf Cabrio||2000|2004|HU66|Y|
+Volkswagen|Golf Cabrio||2004|2014|HU66|Y|ללא שנת סיום, נכון ל-2014
+Volkswagen|Golf GTI||2000|2004|HU66|Y|ID 48
+Volkswagen|Individual||2004|2014|HU66|Y|ללא שנת סיום, נכון ל-2014
+Volkswagen|Jetta||2000|2004|HU66|Y|ID 48
+Volkswagen|Jetta||2004|2007|HU66|Y|
+Volkswagen|LT 28||2000|2006|YM15|Y|ID 12
+Volkswagen|Lupo||1998|2000|HU66|Y|ID 42
+Volkswagen|Lupo||2000|2005|HU66|Y|
+Volkswagen|Multivan||2003|2008|HU66|Y|
+Volkswagen|Passat||1995|1997|HU49|Y|ID 33
+Volkswagen|Passat||1997|1998|HU66|Y|ID 13
+Volkswagen|Passat||1998|2004|HU66|Y|ID 48
+Volkswagen|Passat||2004|2005|HU66|Y|
+Volkswagen|Passat W8||2002|2004|HU66|Y|ID 48
+Volkswagen|Polo||1995|1998|HU49|Y|ID 33
+Volkswagen|Polo||1998|2000|HU66|Y|ID 42
+Volkswagen|Polo||2000|2001|HU66|Y|
+Volkswagen|Polo||2001|2005|HU66|Y|ID 48
+Volkswagen|Polo||2005|2009|HU66|Y|
+Volkswagen|Sharan||1995|1998|HU66|Y|ID 33
+Volkswagen|Sharan||1998|2000|HU66|Y|ID 42
+Volkswagen|Sharan||2000|2004|HU66|Y|
+Volkswagen|Sharan||2005|2009|HU66|Y|ID 48
+Volkswagen|Touran||2003|2014|HU66|Y|ללא שנת סיום, נכון ל-2014
+Volkswagen|Transporter||1995|1998|HU49|Y|ID 33
+Volkswagen|Transporter||1998|2001|HU49|Y|ID 42
+Volkswagen|Transporter||2001|2004|HU66|Y|
+Volkswagen|Transporter||2004|2008|HU66|Y|
+Volkswagen|Vento||1995|1998|HU49|Y|ID 33
+Volkswagen|Fox||2009|2014|HU66|Y|דרום אמריקה · ללא שנת סיום, נכון ל-2014
+Volkswagen|Gol||2005|2008|HU66|Y|דרום אמריקה · ID 48
+Volkswagen|Gol||2009|2014|HU66|Y|דרום אמריקה · ללא שנת סיום, נכון ל-2014
+Volkswagen|Golf||1998|2014|HU66|Y|דרום אמריקה · ID 48 · ללא שנת סיום, נכון ל-2014
+Volkswagen|Spacefox||2005|2008|HU66|Y|דרום אמריקה · ID 48
+Volkswagen|Various Models||1996|2014|HU49|Y|דרום אמריקה · ללא שנת סיום, נכון ל-2014
+Volkswagen|Voyage||2009|2014|HU66|Y|דרום אמריקה · ללא שנת סיום, נכון ל-2014
+Volvo|S40||1996|1998|HU56R|Y|ID 73
+Volvo|V40||1996|1998|HU56R|Y|ID 73
+BMW|C600 Sport||2012|2014|BW9|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+BMW|C650 GT||2012|2014|BW9|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+BMW|F650||2008|2011|BW9|Y|אופנוע · ID 46
+BMW|F800||2006|2014|BW9|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+BMW|G650||2011|2014|BW9|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+BMW|K1200||2005|2008|BW9|Y|אופנוע · ID 46
+BMW|K1300||2009|2014|BW9|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+BMW|K1600||2011|2014|BW9|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+BMW|R1200||2005|2014|BW9|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Cagiva|900 Elefant||1997|1997|KW14|Y|אופנוע
+Cagiva|Mito||1994|2014|KW14|Y|אופנוע · ללא שנת סיום, נכון ל-2014
+Cagiva|Mito EV||1994|2014|KW14|Y|אופנוע · ללא שנת סיום, נכון ל-2014
+Cagiva|Mito Racing||1994|2014|KW14|Y|אופנוע · ללא שנת סיום, נכון ל-2014
+Ducati|748||1995|2003|KW14|Y|אופנוע
+Ducati|996||1999|2001|KW14|Y|אופנוע
+Ducati|998||2002|2004|KW14|Y|אופנוע
+Ducati|Monster 600||1994|2001|KW14|Y|אופנוע
+Ducati|Monster 900||1994|2001|KW14|Y|אופנוע
+Ducati|ST2||1997|2003|KW14|Y|אופנוע
+Ducati|ST4||1998|2003|KW14|Y|אופנוע
+Ducati|Supersport 750||1999|2003|KW14|Y|אופנוע
+Ducati|Supersport 900||1998|2002|KW14|Y|אופנוע
+Gilera|Fuoco||2006|2014|SIP22|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Gilera|GP800||2006|2014|SIP22|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Gilera|Nexus 250||2006|2008|ZD24R|Y|אופנוע · ID 11
+Gilera|Nexus 300||2007|2014|ZD24R|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Gilera|Nexus 500||2006|2012|SIP22|Y|אופנוע · ID 11
+Honda|Black Spirit||2010|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|CBF600||2007|2012|HON70|Y|אופנוע · ID 46
+Honda|CBR1000||2004|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|CBR1100XX||1999|2006|HON70|Y|אופנוע · ID 46
+Honda|CBR600F||1999|2006|HON70|Y|אופנוע · ID 46
+Honda|CBR600RR||2003|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|CBR900||2003|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Crossrunner||2011|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Crosstourer||2012|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|CTX1300||2014|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|CTX700||2014|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Gold Wing||2001|2014|HON58R|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Hornet||2003|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Integra||2012|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|NC700 S||2012|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|NC700 X||2012|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|NC750||2014|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|NT650V||1999|2006|HON70|Y|אופנוע · ID 46
+Honda|NT700V||2006|2012|HON70|Y|אופנוע · ID 46
+Honda|SH300||2007|2014|ZD24R|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Shadow 750||2004|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Silver Wing||2001|2008|HON70|Y|אופנוע · ID 46
+Honda|ST1300 PAN-European||2008|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|SW-T400||2009|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|SW-T600||2011|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|Varadero||2003|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|VFR800||2006|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|VFR1200||2009|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|VT750 C4||2004|2010|HON70|Y|אופנוע · ID 46
+Honda|VT1300CX||2009|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|VTX1800C||2002|2014|HON70|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Honda|X-ELEVEN||2001|2003|HON70|Y|אופנוע · ID 46
+MBK|Booster||1999|2004|ZD24R|Y|אופנוע · ID 12
+Piaggio|Beverly||2002|2011|GT15R|Y|אופנוע · ID 11
+Piaggio|Beverly||2010|2014|SIP22|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|Carnaby||2007|2014|GT15R|Y|אופנוע · ללא שנת סיום, נכון ל-2014
+Piaggio|Carnaby||2009|2014|GT15R|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|Fly||2005|2012|GT15R|Y|אופנוע
+Piaggio|Fly||2009|2012|GT15R|Y|אופנוע · ID 11
+Piaggio|Hexagon||1998|2003|GT15R|Y|אופנוע · ID 11
+Piaggio|Liberty||2000|2014|GT15R|Y|אופנוע · ללא שנת סיום, נכון ל-2014
+Piaggio|Liberty||2003|2014|GT15R|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|MP3||2006|2014|SIP22|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|Skipper||1999|2000|GT15R|Y|אופנוע
+Piaggio|Skipper||2000|2002|GT15R|Y|אופנוע · ID 11
+Piaggio|Some Models||1996|2014|GT15R|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|Vespa||1996|2014|GT15R|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|X7||2007|2009|GT15R|Y|אופנוע · ID 11
+Piaggio|X7||2010|2014|SIP22|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|X8||2004|2014|GT15R|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|X8||2006|2014|SIP22|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|X9||1998|2007|GT15R|Y|אופנוע · ID 11
+Piaggio|X10||2012|2014|SIP22|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|Xevo||2006|2014|SIP22|Y|אופנוע · ID 11 · ללא שנת סיום, נכון ל-2014
+Piaggio|Zip||2000|2011|GT15R|Y|אופנוע
+Suzuki|GSF Bandit||2007|2014|SZ17R|Y|אופנוע · ID 71 · ללא שנת סיום, נכון ל-2014
+Suzuki|GSR600||2007|2014|SZ17R|Y|אופנוע · ID 71 · ללא שנת סיום, נכון ל-2014
+Suzuki|GSX1300 Hayabusa||2007|2014|SZ17R|Y|אופנוע · ID 71 · ללא שנת סיום, נכון ל-2014
+Suzuki|GSX-R1000||2006|2014|SZ17R|Y|אופנוע · ID 71 · ללא שנת סיום, נכון ל-2014
+Suzuki|GSX-R600||2006|2014|SZ17R|Y|אופנוע · ID 71 · ללא שנת סיום, נכון ל-2014
+Suzuki|GSX-R750||2006|2014|SZ17R|Y|אופנוע · ID 71 · ללא שנת סיום, נכון ל-2014
+Suzuki|V-STROM||2007|2014|SZ17R|Y|אופנוע · ID 71 · ללא שנת סיום, נכון ל-2014
+Triumph|Tiger||2010|2014|ZD24R|Y|אופנוע · ID 46 · ללא שנת סיום, נכון ל-2014
+Yamaha|Aerox||1998|2014|ZD24R|Y|אופנוע · ID 13 · ללא שנת סיום, נכון ל-2014
+Yamaha|BT1100 Bulldog||2005|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|FJR1300||2005|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|FZ1||2006|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|FZ6||2004|2011|YH35R|Y|אופנוע · ID 69
+Yamaha|FZ8||2010|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|FZS1000 Fazer||2005|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|Majesty 400||2005|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|MT-01||2005|2012|YH35R|Y|אופנוע · ID 69
+Yamaha|MT-03||2006|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|Neos||1998|2014|ZD24R|Y|אופנוע · ID 13 · ללא שנת סיום, נכון ל-2014
+Yamaha|TDM600||2005|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|T-MAX 500||2005|2012|YH35R|Y|אופנוע · ID 69
+Yamaha|XJR 1300||2004|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|X-MAX 125||2006|2014|ZD24R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|XT660Z Ténéré||2008|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|XT1200Z Super Ténéré||2010|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|XTR||2004|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|XTX||2004|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|XVS1100A Dragstar||2004|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|XVS650A Dragstar||2004|2006|YH35R|Y|אופנוע · ID 69
+Yamaha|YZF-R1||2005|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+Yamaha|YZF-R6||2003|2014|YH35R|Y|אופנוע · ID 69 · ללא שנת סיום, נכון ל-2014
+DAF|CF||2002|2014|NE73|Y|משאית · ID 48 · ללא שנת סיום, נכון ל-2014
+DAF|LF||2002|2014|NE73|Y|משאית · ID 48 · ללא שנת סיום, נכון ל-2014
+DAF|XF||2002|2014|NE73|Y|משאית · ID 48 · ללא שנת סיום, נכון ל-2014
+Ford|Heavy Trucks||2000|2004|FO38R|Y|משאית · שוק ארה״ב · ID 4C
+MAN|TGA||2003|2014|HU83|Y|משאית · ID 13 · ללא שנת סיום, נכון ל-2014
+Nissan|Atleon||2002|2014|NSN11|Y|משאית · ID 60 · ללא שנת סיום, נכון ל-2014
+Nissan|Cab Star||2000|2003|NSN11|Y|משאית · ID 60
+Nissan|Cab Star||2003|2007|NSN11|Y|משאית
+Nissan|Cab Star||2007|2014|NSN19|Y|משאית · ID 46 · ללא שנת סיום, נכון ל-2014
+Scania|164||2004|2014|HU71|Y|משאית · ID 60 · ללא שנת סיום, נכון ל-2014
+Scania|R144-NA||1996|2014|HU71|Y|משאית · ללא שנת סיום, נכון ל-2014
+Scania|R-SERIES||2005|2014|HU71|Y|משאית · ID 60 · ללא שנת סיום, נכון ל-2014
+Scania|Some Models||1996|2014|HU71|Y|משאית · ללא שנת סיום, נכון ל-2014
+Sterling|Bullet||2008|2014|CY24|Y|משאית · ID 46 · ללא שנת סיום, נכון ל-2014
+Mercedes|711||1996|2014|YM15|Y|משאית · ללא שנת סיום, נכון ל-2014
+Mercedes|814-817||1996|2014|YM15|Y|משאית · ללא שנת סיום, נכון ל-2014
+Mercedes|917||1996|2014|YM15|Y|משאית · ללא שנת סיום, נכון ל-2014
+Mercedes|1117||1996|2014|YM15|Y|משאית · ללא שנת סיום, נכון ל-2014
+Mercedes|1300||1996|2014|YM15|Y|משאית · ללא שנת סיום, נכון ל-2014
+Mercedes|1500||1996|2014|YM15|Y|משאית · ללא שנת סיום, נכון ל-2014
+Mercedes|Actros||1997|2014|YM15|Y|משאית · ID 13 · ללא שנת סיום, נכון ל-2014
+Mercedes|Actros||1998|2014|YM15|Y|משאית · ID 12 · ללא שנת סיום, נכון ל-2014
+Mercedes|Sprinter||1996|2014|YM15|Y|משאית · ללא שנת סיום, נכון ל-2014
+Mercedes|Vario||1996|2014|YM15|Y|משאית · ללא שנת סיום, נכון ל-2014
+Land Rover|Evoque|L358|2011|2019|HU101|A|
+Citroen|Jumper||2009|0|SIP22|E|
+Hyundai|ix35||2010|0|TOY49|F|
+Hyundai|Tucson||2010|2015|TOY49|F|
+Hyundai|Tucson||2004|2010|HYN6|F|
+Kia|Sportage||2010|2014|TOY49|F|
+Kia|Forte / Cerato|YD|2013|2018|HYN14R|X|להב מפתח מתקפל. בחלק מהמקורות KK12 (שם Ilco), להשוות למפתח
+Toyota|Corolla||1996|2006|TOY43|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Corolla||1999|2006|TOY47|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Corolla||2004|2009|TOY47|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Yaris||1999|2005|TOY47|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Yaris||2005|2011|TOY47|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Yaris||1999|2005|TOY41R|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Avensis||1998|2011|TOY47|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Auris||2007|2012|TOY47|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Camry||1996|2005|TOY43|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Celica||2000|2005|TOY43|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Hiace||1995|2006|TOY43|K|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Corolla||2007|2013|TOY43|M|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Auris||2006|2012|TOY43|M|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Avensis||2000|2011|TOY43|M|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Hilux||2005|2012|TOY43|M|יש כמה להבים לדגם, להשוות למפתח
+Toyota|RAV4||2005|2012|TOY43|M|יש כמה להבים לדגם, להשוות למפתח
+Toyota|iQ||2008|0|TOY43|M|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Urban Cruiser||2009|0|TOY43|M|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Land Cruiser Prado||2002|2010|TOY43|M|יש כמה להבים לדגם, להשוות למפתח
+Toyota|Corolla||2014|2019|TOY48|N|להב חירום למפתח חכם
+Toyota|RAV4||2013|2019|TOY48|N|להב חירום למפתח חכם
+Toyota|Yaris||2012|2019|TOY48|N|להב חירום למפתח חכם
+Daihatsu|Charade||2011|0|TOY47|K|
+Honda|Jazz||2009|0|HON66|K|
+Honda|Accord||2008|0|HON66|K|
+Honda|City||2002|2013|HON66|K|
+Honda|Insight||2009|0|HON66|K|
+Honda|CR-Z||2010|0|HON66|K|
+Mitsubishi|Lancer||2006|0|MIT11R|O|
+Mitsubishi|Outlander||2006|0|MIT11R|O|
+Mitsubishi|Mirage||2014|0|MIT11R|O|
+Hyundai|H-1||2007|0|HYN14|K|
+Kia|Carnival||2006|0|HYN14|K|
+Hyundai|i10||2013|2016|HYN14R|P|
+Hyundai|i20||2008|2014|TOY40|L|מקורות חלוקים, להשוות למפתח
+Hyundai|i30||2007|2011|TOY40|L|מקורות חלוקים, להשוות למפתח
+Hyundai|Elantra||2007|0|TOY40|L|מקורות חלוקים, להשוות למפתח
+Kia|Ceed||2007|2011|TOY40|L|מקורות חלוקים, להשוות למפתח
+Kia|Picanto||2008|2011|TOY40|L|מקורות חלוקים, להשוות למפתח
+Kia|Sorento||2009|2013|TOY40|L|מקורות חלוקים, להשוות למפתח
+Kia|Ceed||2007|2010|HY22|Q|מקורות חלוקים, להשוות למפתח
+Kia|Picanto||2008|2011|HY22|Q|מקורות חלוקים, להשוות למפתח
+Kia|Rio||2010|2017|HY22|Q|מקורות חלוקים, להשוות למפתח
+Kia|Picanto||2013|2017|HYN17|R|מקורות חלוקים, להשוות למפתח
+Hyundai|Elantra||2007|0|HYN14R|S|מקורות חלוקים, להשוות למפתח
+Hyundai|Santa Fe||2006|0|HYN14R|S|מקורות חלוקים, להשוות למפתח
+Hyundai|Sonata||2005|0|HYN14R|S|מקורות חלוקים, להשוות למפתח
+Kia|Forte||2008|2011|HYN14R|S|מקורות חלוקים, להשוות למפתח
+Kia|Soul||2009|0|HYN14R|S|מקורות חלוקים, להשוות למפתח
+Peugeot|2008||2013|2022|HU83|J|
+Peugeot|Boxer||2006|0|SIP22|J|
+Citroen|Jumpy / Dispatch||2007|2022|HU83|J|
+Renault|Laguna||2001|2015|VA150|J|
+Dacia|Sandero||2007|2012|VAC102|J|יש כמה להבים לדגם, להשוות למפתח
+Dacia|Sandero||2008|2012|HU136|J|יש כמה להבים לדגם, להשוות למפתח
+Skoda|Rapid||2015|2019|HU162|J|
+Opel|Astra||2004|0|HU100|J|
+Opel|Insignia||2008|2019|HU100|J|
+BMW|1 Series E8x||2004|2013|HU92R|T|ID46, 868MHz
+BMW|3 Series E9x||2005|2013|HU92R|T|ID46, 868MHz
+BMW|1 Series||2011|2023|HU100R|U|
+BMW|3 Series||2011|2023|HU100R|U|
+BMW|5 Series||2012|2023|HU100R|U|
+BMW|7 Series||2015|2023|HU100R|U|
+Mercedes|A-Class||2011|2016|HU64|V|
+Mercedes|B-Class||2005|2016|HU64|V|
+Mercedes|C-Class||1997|2015|HU64|V|
+Mercedes|Vito||2003|2014|HU64|W|
+Mercedes|Viano||2003|2013|HU64|W|
+Mercedes|Sprinter||2006|2020|HU64|W|`;
+const BASE=RAW.split("\n").map(l=>{const p=l.split("|");return{make:p[0],model:p[1],chassis:p[2],from:+p[3],to:+p[4],blade:p[5],source:SRC[p[6]],note:p[7]||""}});
+
+const CH={"CY24":"Chrysler, Dodge","DAT17":"Subaru","DWO5":"Chevrolet-Daewoo, Holden, Opel, Saturn","FO21":"Ford","FO38R":"Ford, Mazda","GM45":"Holden","HON58R":"Honda","HON66":"Honda","HU43":"Opel","HU46":"Holden, Opel","HU66":"Audi, Volkswagen, Skoda, Seat","HU83":"Citroen, Fiat, Lancia, Peugeot, Toyota","HU100":"Holden, Chevrolet-Daewoo, Opel","HU133R":"Fiat, Opel, Suzuki","HU101":"Ford, Mazda","HU116":"Volkswagen","HYN6":"Hyundai","HYN14":"Hyundai, Kia, SsangYong","HYN14R":"Hyundai, Kia","HYN17":"Hyundai","HYN17R":"Hyundai","MAZ24R":"Mazda","MIT8":"Mitsubishi","MIT11R":"Citroen, Mitsubishi, Peugeot","NE72":"Renault","NE73":"Renault","NSN14":"Nissan, Subaru","NSN19":"Subaru","SIP22":"Alfa Romeo, Abarth, Chrysler, Citroen, Fiat, Ford, Iveco, Lancia, Opel, Peugeot","SSY3":"SsangYong","TOY40":"SsangYong","TOY43":"Toyota","TOY47":"Toyota","TOY48":"Lexus, Toyota","TOY49":"Kia, Hyundai","TOY51":"SsangYong","VA2":"Citroen, Nissan, Opel, Peugeot, Renault, Smart","VA6":"Renault","VAC102":"Dacia, Renault","YM28":"Opel"};
+const HE={"אקורה":"acura","אינפיניטי":"infiniti","איסוזו":"isuzu","דודג":"dodge","קרייזלר":"chrysler","לקסוס":"lexus","סובארו":"subaru","פורשה":"porsche","יגואר":"jaguar","סאנגיונג":"ssangyong","ימאהה":"yamaha","דוקאטי":"ducati","אלפא":"alfa romeo","ג'יפ":"jeep","וולוו":"volvo","מיני":"mini","סמארט":"smart","פורטה":"forte","סראטו":"cerato","פורד":"ford","לנדרובר":"land","אאודי":"audi","אודי":"audi","סיאט":"seat","סקודה":"skoda","פולקסווגן":"volkswagen","ניסאן":"nissan","רנו":"renault","פיגו":"peugeot","טויוטה":"toyota","סיטרואן":"citroen","פיאט":"fiat","סוזוקי":"suzuki","מזדה":"mazda","יונדאי":"hyundai","קיה":"kia","קשקאי":"qashqai","ג׳וק":"juke","ג'וק":"juke","מיקרה":"micra","אוקטביה":"octavia","פאביה":"fabia","גולף":"golf","פולו":"polo","איביזה":"ibiza","פוקוס":"focus","פיאסטה":"fiesta","טוסון":"tucson","ספורטאז":"sportage","ספורטאז׳":"sportage","ספורטאז'":"sportage","פיקנטו":"picanto","ריו":"rio","סוויפט":"swift","מגאן":"megane","היילקס":"hilux","טרנזיט":"transit","פיג'ו":"peugeot","פז'ו":"peugeot","ב.מ.וו":"bmw","במוו":"bmw","ב.מ.וו.":"bmw","מרצדס":"mercedes","הונדה":"honda","מיצובישי":"mitsubishi","אופל":"opel","שברולט":"chevrolet","דאציה":"dacia","דאצ'יה":"dacia","דייהטסו":"daihatsu","קורולה":"corolla","יאריס":"yaris","אוריס":"auris","אוונסיס":"avensis","סיוויק":"civic","ג'אז":"jazz","לנסר":"lancer","אאוטלנדר":"outlander","ברלינגו":"berlingo","קליאו":"clio","קנגו":"kangoo","דאסטר":"duster","סנדרו":"sandero","אסטרה":"astra","קורסה":"corsa","קרוז":"cruze","ספארק":"spark","ויטו":"vito","ספרינטר":"sprinter","אלנטרה":"elantra","סיד":"ceed","פליפ":"פליפ","סופרב":"superb","לאון":"leon","טיגואן":"tiguan","קאדי":"caddy"};
+
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+const years=r=>r.from+(r.to?"–"+r.to:"+");
+const norm=q=>q.toLowerCase().replace(/[׳’]/g,"'").replace(/לנד רובר/g,"לנדרובר");
+function matches(r,q){
+  const hay=[r.make,r.model,r.chassis,r.blade,r.note].join(" ").toLowerCase();
+  const words=hay.split(/[\s/\-,;()]+/);
+  return norm(q).split(/\s+/).filter(t=>t&&!/^(ch|universal|ה?אוניברסלי|אוניברסל)$/.test(t)).every(t=>{
+    t=HE[t]||t;
+    if(t==="kia")return r.make==="Kia";
+    if(/^(19|20)\d\d$/.test(t)&&!words.includes(t))return +t>=r.from&&(!r.to||+t<=r.to);
+    return t.length<2?words.includes(t):hay.includes(t);
+  });
+}
+const KEY="locksmith-mine";
+const valid=r=>r&&typeof r==="object"&&r.make&&r.model&&r.blade&&+r.from;
+const tidy=r=>({id:String(r.id||Date.now()+"-"+Math.random().toString(36).slice(2,8)),make:String(r.make),model:String(r.model),chassis:String(r.chassis||""),from:+r.from,to:+r.to||0,blade:String(r.blade),note:String(r.note||"")});
+let mine=[];try{mine=(JSON.parse(localStorage.getItem(KEY))||[]).filter(valid).map(tidy)}catch(e){}
+function store(next){
+  try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){return false}
+  mine=next;return true;
+}
+function row(title,lines,blade,cls){
+  const box=el("div","row"),info=el("div"),name=el("div",null,title),side=el("div");name.dir="auto";
+  info.append(name,...lines.map((l,i)=>el("div","note"+(cls&&i===lines.length-1?" mine":""),l)));
+  side.append(el("div","blade",blade));box.append(info,side);return{box,side};
+}
+function render(){
+  const q=$("find").value.trim(),box=$("list");box.textContent="";
+  $("home").hidden=!!q;
+  if(!q&&mine.length)box.append(el("p","note","הרשומות שלי ("+mine.length+")"));
+  if(q){
+    const uq=norm(q),found=mine.concat(BASE).filter(r=>matches(r,q));
+    const vals=Object.values(CH).join(" ").toLowerCase();
+    const all=/אוניברסלי|אוניברסל|universal|(^|\s)ch($|\s)/.test(uq);
+    const mk=uq.split(/\s+/).map(w=>HE[w]||w).filter(w=>w.length>2&&vals.includes(w));
+    const shown=new Set(found.map(r=>r.blade));
+    const keys=Object.keys(CH).filter(k=>uq.includes((k+"ch").toLowerCase())||(all&&(mk.length?mk.some(w=>CH[k].toLowerCase().includes(w)):shown.has(k))));
+    keys.forEach(k=>box.append(row(CH[k],["להב לשלט אוניברסלי","קטלוג להבי CH של Silca 1/2022"],k+"CH").box));
+    draw(box,found);
+    if(!found.length&&!keys.length){
+      box.append(el("p",null,"אין במאגר. כשיש קליטה אפשר לאמת בחיפוש ולהוסיף:"));
+      const a=el("a",null,"חיפוש בגוגל ↗");a.target="_blank";a.rel="noopener";
+      a.href="https://www.google.com/search?q="+encodeURIComponent("Silca key blank "+uq.split(/\s+/).map(t=>HE[t]||t).join(" "));
+      box.append(a);
+    }
+  }else draw(box,mine);
+}
+function draw(box,hits){
+  hits.slice(0,120).forEach(r=>{
+    const x=row([r.make,r.model,r.chassis].filter(Boolean).join(" "),["\u2066"+years(r)+"\u2069"+(r.note?" · "+r.note:""),r.id?"✔ נבדק על ידי":r.source],r.blade,!!r.id);
+    if(r.id){const del=el("button","ghost","מחק");del.type="button";let armed=false;
+      del.onclick=()=>{if(!armed){armed=true;del.textContent="בטוח?";return}
+        if(store(mine.filter(m=>m.id!==r.id)))render()};
+      x.side.append(del)}
+    box.append(x.box);
+  });
+  if(hits.length>120)box.append(el("p","note","מוצגות 120 מתוך "+hits.length+" רשומות. צמצם את החיפוש."));
+}
+$("find").oninput=render;
+$("find").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
+["קורולה 2006","קיה פורטה 2017","HU101","אוניברסלי טויוטה"].forEach(t=>{const b=el("button",null,t);b.type="button";b.onclick=()=>{$("find").value=t;render()};$("chips").append(b)});
+$("add").onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(e.target),v=k=>String(f.get(k)||"").trim();
+  const rec={make:v("make"),model:v("model"),from:+v("from"),to:+v("to")||0,blade:v("blade").toUpperCase(),note:v("note")};
+  if(!valid(rec)){$("addMsg").textContent="חסר יצרן, דגם, שנה או להב.";return}
+  if(rec.to&&rec.to<rec.from){$("addMsg").textContent="שנת הסיום קטנה משנת ההתחלה.";return}
+  if(store([tidy(rec)].concat(mine))){e.target.reset();$("addMsg").textContent="נשמר ✔";render()}
+  else $("addMsg").textContent="השמירה נכשלה. ייתכן שהדפדפן בגלישה פרטית.";
+};
+$("backup").onclick=async()=>{
+  if(!mine.length){$("backupMsg").textContent="עדיין אין רשומות לגבות.";return}
+  const file=new File([JSON.stringify(mine,null,1)],"locksmith-backup.json",{type:"application/json"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]});$("backupMsg").textContent="";return}catch(e){if(e.name==="AbortError")return}
+  }
+  const a=el("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();
+};
+$("restore").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const list=JSON.parse(await f.text()).filter(valid).map(tidy);
+    const have=new Set(mine.map(m=>m.id)),fresh=list.filter(r=>!have.has(r.id));
+    if(!store(mine.concat(fresh)))throw 0;
+    $("backupMsg").textContent="נוספו "+fresh.length+" רשומות ✔";render();
+  }catch(err){$("backupMsg").textContent="לא הצלחתי לקרוא את הקובץ."}
+  e.target.value="";
+};
+render();
+const done="✔ "+BASE.length.toLocaleString("en")+" רשומות. עובד גם בלי קליטה.";
+if("serviceWorker" in navigator&&location.protocol!=="file:"){
+  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{$("status").textContent=done})
+    .catch(()=>{$("status").textContent="⚠️ השמירה לעבודה בלי קליטה נכשלה. פתח שוב עם אינטרנט."});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+}else $("status").textContent="⚠️ בתצוגה הזו אין עבודה בלי קליטה. צריך להתקין לפי ההוראות.";
+})();
+</script>
+</body>
+</html>
